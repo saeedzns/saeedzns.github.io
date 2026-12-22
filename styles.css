@@ -48,7 +48,8 @@ nav a:hover { color: var(--accent); }
 .langs button[aria-pressed="true"] { background: var(--tint); color: var(--text); }
 
 .lead { font-size: clamp(1.1rem, 2vw, 1.25rem); color: var(--muted); max-width: 62ch; margin-top: 1.25rem; }
-.hero { padding-block: clamp(3.5rem, 9vw, 7rem); }
+.hero { padding-block: clamp(2.5rem, 7vw, 5.5rem); display: grid; grid-template-columns: 1fr minmax(0, 20rem); gap: 2rem clamp(2rem, 5vw, 4rem); align-items: center; }
+.portrait { order: 2; display: block; width: 100%; height: auto; border-radius: 14px; }
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
 .btn { background: var(--accent); color: var(--on-accent); border: 1px solid var(--accent); border-radius: 10px; padding: .7rem 1.2rem; font-weight: 700; text-decoration: none; }
 .btn.quiet { background: none; color: var(--text); border-color: var(--line); }
@@ -89,6 +90,8 @@ footer { background: var(--tint); padding-block: clamp(3rem, 6vw, 4.5rem); }
 .mail { display: inline-block; margin-top: 1rem; font-size: clamp(1.3rem, 5vw, 2rem); font-weight: 700; }
 
 @media (max-width: 56rem) {
+  .hero { grid-template-columns: 1fr; }
+  .portrait { order: 0; width: 8.5rem; aspect-ratio: 1; object-fit: cover; object-position: 50% 12%; }
   .bar-in { flex-wrap: wrap; padding-top: .6rem; }
   nav { order: 3; width: 100%; justify-content: space-between; gap: .5rem; }
   html { scroll-padding-top: 7.5rem; }
