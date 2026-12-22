@@ -1,34 +1,14 @@
-# Portfolio site for saeedzns.github.io
+# saeedzns.github.io
 
-## How to use
+Personal research portfolio, served by GitHub Pages from `main`. No build step.
 
-1. Create a new GitHub repository named exactly:
+| File | Purpose |
+|---|---|
+| `index.html` | Page structure and all English text |
+| `script.js` | Theme switch, language switch and all Italian text |
+| `styles.css` | Styles, light and dark themes |
+| `_config.yml` | Files that GitHub Pages must not publish |
 
-```bash
-saeedzns.github.io
-```
+To change a text, edit the element with its `data-i18n` key in `index.html`, then edit the same key in `script.js`.
 
-2. Copy these files into that repository:
-
-```text
-index.html
-styles.css
-```
-
-3. Push to GitHub.
-
-4. In GitHub, go to:
-
-```text
-Settings -> Pages -> Build and deployment -> Deploy from branch -> main / root
-```
-
-5. Your site should become available at:
-
-```text
-https://saeedzns.github.io
-```
-
-## What to customize
-
-Search for `TODO` in `index.html` and replace demo links after you deploy Streamlit/Hugging Face apps.
+To preview locally, run `python3 -m http.server` and open <http://localhost:8000>.

@@ -1,1730 +1,210 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Saeed Zohoorian | Data Science & Computer Vision Portfolio</title>
-    <meta name="description" content="Data Scientist with expertise in computer vision, machine learning, Bayesian modeling, and data engineering. Based in Rome.">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            primary: '#0F172A',
-                            accent: '#2159d6',
-                            accent2: '#4f7fe8',
-                            surface: '#f6f8fc',
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'sans-serif'],
-                        display: ['Space Grotesk', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
-
-    <style>
-        body {
-            transition: background-color 0.25s ease, color 0.25s ease;
-        }
-
-        body::before {
-            content: "";
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            opacity: 0;
-            transition: opacity 0.25s ease;
-            background:
-                radial-gradient(circle at top right, rgba(37, 99, 235, 0.16), transparent 34%),
-                radial-gradient(circle at top left, rgba(56, 189, 248, 0.12), transparent 30%),
-                linear-gradient(180deg, rgba(2, 6, 23, 0.12), rgba(2, 6, 23, 0));
-            z-index: -1;
-        }
-
-        .scroll-smooth {
-            scroll-behavior: smooth;
-        }
-
-        .fade-in {
-            animation: fadeIn 0.8s ease-out forwards;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .glass-card {
-            background: rgba(255, 255, 255, 0.88);
-            backdrop-filter: blur(18px);
-        }
-
-        .hero-links {
-            display: grid;
-            gap: 0.9rem;
-            align-self: start;
-        }
-
-        /* Mobile: hide left rail by default and show as overlay when toggled */
-        @media (max-width: 1023px) {
-            .hero-links {
-                display: none;
-            }
-            body.mobile-menu-open .hero-links {
-                display: grid;
-                position: absolute;
-                top: 72px;
-                left: 12px;
-                right: 12px;
-                z-index: 60;
-                padding: 0.6rem;
-                background: rgba(255,255,255,0.95);
-                border-radius: 1rem;
-                box-shadow: 0 18px 40px rgba(2,6,23,0.12);
-            }
-            body.mobile-menu-open .hero-links .hero-link {
-                margin-bottom: 0.5rem;
-            }
-        }
-
-        .hero-link {
-            position: relative;
-            display: block;
-            padding: 1rem 1.1rem;
-            border-radius: 1.4rem;
-            border: 1px solid rgba(148, 163, 184, 0.2);
-            background: rgba(255, 255, 255, 0.82);
-            backdrop-filter: blur(18px);
-            box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
-            overflow: hidden;
-            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-        }
-
-        .hero-link-main {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.75rem;
-            color: inherit;
-        }
-
-        .hero-link:hover {
-            transform: translateX(4px);
-            border-color: rgba(37, 99, 235, 0.25);
-            box-shadow: 0 18px 42px rgba(15, 23, 42, 0.12);
-        }
-
-        .hero-link-title {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.75rem;
-            font-weight: 800;
-            color: #0f172a;
-            letter-spacing: -0.01em;
-        }
-
-        .hero-link-title span {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.55rem;
-        }
-
-        .hero-link-sub {
-            display: grid;
-            gap: 0.45rem;
-            margin-top: 0.85rem;
-            max-height: 0;
-            opacity: 0;
-            transform: translateY(-4px);
-            transition: max-height 0.25s ease, opacity 0.2s ease, transform 0.2s ease;
-        }
-
-        .hero-link:hover .hero-link-sub,
-        .hero-link:focus-within .hero-link-sub {
-            max-height: 7rem;
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .hero-link-sub a {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            width: fit-content;
-            padding: 0.35rem 0.65rem;
-            border-radius: 9999px;
-            background: rgba(37, 99, 235, 0.08);
-            color: #1d4ed8;
-            font-size: 0.82rem;
-            font-weight: 700;
-            transition: background-color 0.2s ease, color 0.2s ease;
-        }
-
-        .hero-link-sub a .short-excerpt { display: none; }
-
-        /* Mobile accordion behavior: hide submenus unless parent has .open */
-        @media (max-width: 1023px) {
-            .hero-link-sub {
-                max-height: 0 !important;
-                opacity: 0 !important;
-                transform: translateY(-6px) !important;
-                overflow: hidden;
-                margin-top: 0.5rem;
-            }
-            .hero-link.open .hero-link-sub {
-                max-height: 8rem !important;
-                opacity: 1 !important;
-                transform: translateY(0) !important;
-            }
-            .hero-link-main {
-                cursor: pointer;
-                display: flex;
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 0.2rem;
-            }
-            .hero-link-title {
-                font-size: 1rem;
-            }
-            .hero-link-sub a {
-                display: block;
-                background: rgba(15, 23, 42, 0.03);
-                color: #0f172a;
-                padding: 0.5rem 0.6rem;
-                border-radius: 0.5rem;
-                font-weight: 600;
-            }
-            .hero-link-sub a .short-excerpt {
-                display: block;
-                font-size: 0.78rem;
-                color: #6b7280;
-                margin-top: 0.25rem;
-            }
-        }
-
-        .hero-link-sub a:hover {
-            background: rgba(37, 99, 235, 0.14);
-        }
-
-        .hero-preview {
-            transition: opacity 0.2s ease, transform 0.2s ease;
-        }
-
-        .hero-preview.is-updating {
-            opacity: 0.35;
-            transform: translateY(6px);
-        }
-
-        .hero-preview-card {
-            position: relative;
-            width: min(100%, 360px);
-            margin-left: auto;
-        }
-
-        .hero-stage {
-            position: relative;
-            min-height: 420px;
-        }
-
-        .hero-stage-layer {
-            transition: opacity 0.25s ease, transform 0.25s ease;
-        }
-
-        .hero-stage-default {
-            position: relative;
-            z-index: 1;
-        }
-
-        .hero-stage-detail {
-            position: absolute;
-            inset: 0;
-            z-index: 2;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            transform: translateX(24px);
-            pointer-events: none;
-        }
-
-        .hero-stage.active .hero-stage-default {
-            opacity: 0.08;
-            transform: translateX(3rem);
-        }
-
-        .hero-stage.active .hero-stage-detail {
-            opacity: 1;
-            transform: translateX(0);
-            pointer-events: auto;
-        }
-
-        .hero-detail-panel {
-            width: 100%;
-            max-width: 760px;
-        }
-
-        .theme-toggle {
-            position: fixed;
-            top: 1rem;
-            right: 1rem;
-            z-index: 60;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.55rem;
-            padding: 0.8rem 1rem;
-            border-radius: 9999px;
-            border: 1px solid rgba(148, 163, 184, 0.25);
-            background: rgba(255, 255, 255, 0.92);
-            color: #0f172a;
-            box-shadow: 0 14px 40px rgba(15, 23, 42, 0.12);
-            backdrop-filter: blur(18px);
-            font-weight: 700;
-            font-size: 0.9rem;
-            line-height: 1;
-            cursor: pointer;
-            transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-        }
-
-        .theme-toggle:hover {
-            transform: translateY(-1px);
-        }
-
-        .theme-toggle i {
-            font-size: 0.9rem;
-        }
-
-        .portfolio-focus {
-            position: fixed;
-            top: 5.75rem;
-            right: 1rem;
-            width: min(340px, calc(100vw - 2rem));
-            z-index: 55;
-            border-radius: 2rem;
-            border: 1px solid rgba(148, 163, 184, 0.16);
-            background: linear-gradient(180deg, rgba(15, 23, 42, 0.98), rgba(12, 18, 34, 0.94));
-            box-shadow: 0 22px 60px rgba(15, 23, 42, 0.22);
-            backdrop-filter: blur(18px);
-            overflow: hidden;
-        }
-
-        .portfolio-focus::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background:
-                radial-gradient(circle at 20% 10%, rgba(33, 89, 214, 0.18), transparent 22%),
-                radial-gradient(circle at 90% 0%, rgba(79, 127, 232, 0.16), transparent 28%);
-            pointer-events: none;
-        }
-
-        .portfolio-focus-inner {
-            position: relative;
-            padding: 1.3rem 1.35rem 1.4rem;
-            color: #f8fafc;
-        }
-
-        .portfolio-focus-badge {
-            width: 5rem;
-            height: 5rem;
-            border-radius: 1.3rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 1.35rem;
-            background: linear-gradient(180deg, rgba(33, 89, 214, 0.22), rgba(79, 127, 232, 0.1));
-            border: 1px solid rgba(33, 89, 214, 0.14);
-        }
-
-        .portfolio-focus-badge i {
-            color: #74a7ff;
-            font-size: 2rem;
-        }
-
-        .portfolio-focus-label {
-            color: #74a7ff;
-            font-size: 0.78rem;
-            font-weight: 800;
-            letter-spacing: 0.34em;
-            text-transform: uppercase;
-            margin-bottom: 0.9rem;
-        }
-
-        .portfolio-focus-title {
-            font-size: 2rem;
-            line-height: 1.02;
-            font-weight: 800;
-            color: #f8fafc;
-            letter-spacing: -0.03em;
-            margin: 0 0 1.1rem;
-            max-width: 12ch;
-        }
-
-        .portfolio-focus-list {
-            display: grid;
-            gap: 0.85rem;
-            margin-top: 0.75rem;
-        }
-
-        .portfolio-focus-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 0.7rem;
-            color: #cbd5e1;
-            font-size: 0.92rem;
-            line-height: 1.45;
-        }
-
-        .portfolio-focus-item i {
-            margin-top: 0.2rem;
-            color: #74a7ff;
-            flex: 0 0 auto;
-        }
-
-        .portfolio-focus-note {
-            margin-top: 1.15rem;
-            padding-top: 1rem;
-            border-top: 1px solid rgba(148, 163, 184, 0.14);
-            color: #94a3b8;
-            font-size: 0.82rem;
-        }
-
-        body[data-theme="dark"] {
-            background: #07111f;
-            color: #e5efff;
-        }
-
-        body[data-theme="dark"]::before {
-            opacity: 1;
-        }
-
-        body[data-theme="dark"] nav,
-        body[data-theme="dark"] footer {
-            background: rgba(7, 17, 31, 0.88) !important;
-            border-color: rgba(148, 163, 184, 0.12) !important;
-        }
-
-        body[data-theme="dark"] .theme-toggle {
-            background: rgba(15, 23, 42, 0.9);
-            color: #f8fafc;
-            border-color: rgba(148, 163, 184, 0.24);
-        }
-
-        body[data-theme="dark"] .portfolio-focus {
-            background: linear-gradient(180deg, rgba(15, 23, 42, 0.98), rgba(8, 15, 30, 0.96));
-            border-color: rgba(148, 163, 184, 0.14);
-            box-shadow: 0 24px 58px rgba(0, 0, 0, 0.34);
-        }
-
-        body[data-theme="dark"] .portfolio-focus-label {
-            color: #9ad0ff;
-        }
-
-        body[data-theme="dark"] .portfolio-focus-title {
-            color: #f8fafc;
-        }
-
-        body[data-theme="dark"] .portfolio-focus-item {
-            color: #dbe7ff;
-        }
-
-        body[data-theme="dark"] .portfolio-focus-item i {
-            color: #9ad0ff;
-        }
-
-        body[data-theme="dark"] .portfolio-focus-note {
-            color: #94a3b8;
-        }
-
-        body[data-theme="dark"] .bg-white,
-        body[data-theme="dark"] .glass-card {
-            background: linear-gradient(180deg, rgba(15, 23, 42, 0.95), rgba(17, 24, 39, 0.92)) !important;
-            color: #e5efff;
-        }
-
-        body[data-theme="dark"] .bg-slate-50,
-        body[data-theme="dark"] .bg-slate-100 {
-            background: rgba(30, 41, 59, 0.88) !important;
-        }
-
-        body[data-theme="dark"] .border-slate-100,
-        body[data-theme="dark"] .border-slate-200,
-        body[data-theme="dark"] .border-white {
-            border-color: rgba(148, 163, 184, 0.16) !important;
-        }
-
-        body[data-theme="dark"] .text-brand-primary,
-        body[data-theme="dark"] .text-slate-700,
-        body[data-theme="dark"] .text-slate-600 {
-            color: #e5efff !important;
-        }
-
-        body[data-theme="dark"] .text-slate-500,
-        body[data-theme="dark"] .text-slate-400 {
-            color: #9ab0d7 !important;
-        }
-
-        body[data-theme="dark"] .bg-brand-surface {
-            background: #07111f !important;
-        }
-
-        body[data-theme="dark"] .shadow-sm,
-        body[data-theme="dark"] .shadow-md,
-        body[data-theme="dark"] .shadow-lg,
-        body[data-theme="dark"] .shadow-xl,
-        body[data-theme="dark"] .shadow-2xl {
-            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28) !important;
-        }
-
-        body[data-theme="dark"] .bg-blue-50,
-        body[data-theme="dark"] .bg-blue-50\/60 {
-            background: rgba(15, 23, 42, 0.92) !important;
-        }
-
-        body[data-theme="dark"] .bg-brand-primary {
-            background: #0f172a !important;
-        }
-
-        body[data-theme="dark"] .text-brand-accent {
-            color: #7fb0ff !important;
-        }
-
-        body[data-theme="dark"] .bg-brand-accent\/10,
-        body[data-theme="dark"] .bg-brand-accent\/5 {
-            background-color: rgba(127, 176, 255, 0.12) !important;
-        }
-
-        body[data-theme="dark"] .hero-link {
-            background: rgba(15, 23, 42, 0.88);
-            border-color: rgba(148, 163, 184, 0.16);
-            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
-        }
-
-        body[data-theme="dark"] .hero-link-main {
-            color: inherit;
-        }
-
-        body[data-theme="dark"] .hero-link-title {
-            color: #e5efff;
-        }
-
-        body[data-theme="dark"] .hero-link-sub a {
-            background: rgba(127, 176, 255, 0.14);
-            color: #cfe0ff;
-        }
-
-        body[data-theme="dark"] .hero-link:hover {
-            border-color: rgba(127, 176, 255, 0.28);
-        }
-
-        body[data-theme="dark"] .hero-link-sub a:hover {
-            background: rgba(127, 176, 255, 0.2);
-        }
-
-        body[data-theme="dark"] .hero-preview-card .bg-white {
-            background: linear-gradient(180deg, rgba(15, 23, 42, 0.98), rgba(17, 24, 39, 0.95)) !important;
-        }
-
-        body[data-theme="dark"] .hero-stage.active .hero-stage-default {
-            opacity: 0.05;
-        }
-
-        body[data-theme="dark"] .hero-detail-panel .bg-white {
-            background: linear-gradient(180deg, rgba(15, 23, 42, 0.98), rgba(17, 24, 39, 0.95)) !important;
-        }
-
-        body[data-theme="dark"] .border-brand-accent\/20 {
-            border-color: rgba(127, 176, 255, 0.24) !important;
-        }
-
-        body[data-theme="dark"] a {
-            color: inherit;
-        }
-
-        .project-card:hover .project-icon {
-            transform: rotate(-4deg) scale(1.06);
-        }
-
-        @media print {
-            @page {
-                margin: 1.5cm;
-                size: A4;
-            }
-            * {
-                -webkit-print-color-adjust: exact !important;
-                print-color-adjust: exact !important;
-            }
-            html, body {
-                background: white !important;
-                color: black !important;
-            }
-            .print\:hidden {
-                display: none !important;
-            }
-            .shadow-sm, .shadow-md, .shadow-lg, .shadow-xl, .shadow-2xl {
-                box-shadow: none !important;
-            }
-            section, div, article {
-                page-break-inside: avoid;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saeed Zohoorian | Computer Vision, Bayesian Modelling, Trustworthy AI</title>
+<meta name="description" content="Research portfolio of Saeed Zohoorian, MSc Data Science (Sapienza): efficient egocentric video understanding, Bayesian modelling, and evaluation of AI systems.">
+<link rel="canonical" href="https://saeedzns.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://saeedzns.github.io/">
+<meta property="og:title" content="Saeed Zohoorian: research portfolio">
+<meta property="og:description" content="Efficient egocentric video understanding, Bayesian modelling, and evaluation of AI systems.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>
+  try {
+    var t = localStorage.getItem("theme");
+    if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
+  } catch (e) {}
+</script>
 </head>
-<body class="bg-brand-surface font-sans selection:bg-brand-accent/20 selection:text-brand-accent scroll-smooth text-slate-700">
-    <div class="flex items-center gap-3">
-        <button class="theme-toggle print:hidden" type="button" aria-pressed="false" aria-label="Switch to dark mode">
-            <i class="fas fa-moon"></i>
-            <span>Dark mode</span>
-        </button>
-        <button class="mobile-menu-toggle lg:hidden print:hidden p-2 rounded-md bg-white/80 border border-slate-200 shadow-sm" aria-label="Open menu">
-            <i class="fas fa-bars text-sm"></i>
-        </button>
-    </div>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 
-    <aside class="portfolio-focus print:hidden hidden lg:block" aria-label="Portfolio Focus">
-        <div class="portfolio-focus-inner">
-            <div class="portfolio-focus-badge">
-                <i class="fas fa-brain"></i>
-            </div>
-            <div class="portfolio-focus-label" data-i18n="portfolio-focus">Portfolio Focus</div>
-            <h2 class="portfolio-focus-title" data-i18n="portfolio-motto">Applied AI for real-world systems</h2>
-            <div class="portfolio-focus-list">
-                <div class="portfolio-focus-item"><i class="fas fa-check"></i><span data-i18n="portfolio-focus-1">Computer vision and egocentric interaction understanding</span></div>
-                <div class="portfolio-focus-item"><i class="fas fa-check"></i><span data-i18n="portfolio-focus-2">Bayesian modeling and statistical analysis</span></div>
-                <div class="portfolio-focus-item"><i class="fas fa-check"></i><span data-i18n="portfolio-focus-3">Data engineering, SQL, and reproducible pipelines</span></div>
-                <div class="portfolio-focus-item"><i class="fas fa-check"></i><span data-i18n="portfolio-focus-4">BI dashboards, reporting automation, and Power BI</span></div>
-            </div>
-            <div class="portfolio-focus-note" data-i18n="portfolio-note">
-                Data Science graduate from Sapienza University with practical experience in analytics, machine learning, and reporting automation.
-            </div>
-        </div>
-    </aside>
-
-    <!-- Navigation -->
-    <nav class="sticky top-0 z-40 bg-white/90 backdrop-blur-xl border-b border-slate-100 print:hidden">
-        <div class="container mx-auto px-6 py-4 flex items-center justify-between gap-4">
-            <a href="#home" class="font-display font-black text-xl text-brand-primary">Saeed<span class="text-brand-accent">.</span></a>
-            <div class="flex items-center gap-4">
-                <div class="language-switcher print:hidden flex gap-3 items-center">
-                    <button class="lang-btn lang-en transition-all hover:scale-110" data-lang="en" aria-label="English" title="English">
-                        <svg viewBox="0 0 60 30" width="32" height="20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                            <clipPath id="uk-flag-clip">
-                                <rect width="60" height="30"/>
-                            </clipPath>
-                            <g clip-path="url(#uk-flag-clip)">
-                                <rect width="60" height="30" fill="#012169"/>
-                                <path d="M0 0L60 30M60 0L0 30" stroke="#FFFFFF" stroke-width="6"/>
-                                <path d="M0 0L60 30M60 0L0 30" stroke="#C8102E" stroke-width="3"/>
-                                <path d="M30 0V30M0 15H60" stroke="#FFFFFF" stroke-width="10"/>
-                                <path d="M30 0V30M0 15H60" stroke="#C8102E" stroke-width="6"/>
-                            </g>
-                        </svg>
-                    </button>
-                    <button class="lang-btn lang-it transition-all hover:scale-110" data-lang="it" aria-label="Italiano" title="Italiano">
-                        <svg viewBox="0 0 60 40" width="32" height="20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                            <rect x="0" y="0" width="20" height="40" fill="#009246"/>
-                            <rect x="20" y="0" width="20" height="40" fill="#FFFFFF"/>
-                            <rect x="40" y="0" width="20" height="40" fill="#CE2B37"/>
-                        </svg>
-                    </button>
-                </div>
-                <a href="mailto:zns1992@gmail.com" class="hidden sm:inline-flex items-center gap-2 bg-brand-primary text-white px-5 py-3 rounded-2xl hover:bg-brand-accent transition-all">
-                    <i class="fas fa-envelope text-sm"></i> <span data-i18n="nav-contact">Contact</span>
-                </a>
-            </div>
-        </div>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="brand" href="#top">Saeed Zohoorian</a>
+    <nav aria-label="Main">
+      <a href="#thesis" data-i18n="nav-thesis">Thesis</a>
+      <a href="#research" data-i18n="nav-research">Research</a>
+      <a href="#background" data-i18n="nav-background">Background</a>
+      <a href="#contact" data-i18n="nav-contact">Contact</a>
     </nav>
+    <div class="tools">
+      <div class="langs" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true" aria-label="English">EN</button>
+        <button type="button" data-lang="it" aria-pressed="false" aria-label="Italiano">IT</button>
+      </div>
+      <button type="button" id="theme" data-i18n="theme">Theme</button>
+    </div>
+  </div>
+</header>
 
-    <!-- Hero Section -->
-    <header id="home" class="relative pt-12 pb-16 overflow-hidden">
-        <div class="absolute top-0 right-0 w-1/2 h-full bg-brand-accent/5 -skew-x-12 translate-x-1/4 z-0"></div>
-        <div class="absolute -top-28 -left-28 w-72 h-72 bg-brand-accent/10 rounded-full blur-3xl"></div>
+<main id="main">
+<section class="hero wrap" id="top">
+  <img class="portrait" src="assets/img/saeed-zohoorian.jpg" width="760" height="912" alt="Saeed Zohoorian">
+  <div class="hero-text">
+  <h1 data-i18n="hero-title">Computer vision, statistics and trustworthy AI.</h1>
+  <p class="lead" data-i18n="hero-lead">I am Saeed Zohoorian, based in Rome, with an MSc in Data Science from Sapienza and a BSc in Statistics. I work across machine learning, statistical modelling and trustworthy AI. I want to know how well a model performs, why, where it fails, and how it can support better decisions in areas such as healthcare, engineering and finance. I also bring a year of business experience from Allianz Trade.</p>
+  <p class="actions">
+    <a class="btn" href="#thesis" data-i18n="cta-thesis">See my work</a>
+    <a class="btn quiet" href="https://github.com/saeedzns">GitHub</a>
+    <a class="btn quiet" href="https://www.linkedin.com/in/saeed-zohoorian">LinkedIn</a>
+  </p>
+  </div>
+</section>
 
-        <div class="container mx-auto px-6 relative z-10">
-            <div class="flex flex-col lg:flex-row items-start gap-8 lg:gap-12">
-                <aside class="hero-links w-full lg:w-[240px] lg:pt-6">
-                    <div class="hero-link" data-preview="projects">
-                        <a class="hero-link-main" href="#projects">
-                            <div class="hero-link-title">
-                                <span><i class="fas fa-diagram-project text-brand-accent"></i> <span data-i18n="menu-projects">Projects</span></span>
-                                <i class="fas fa-chevron-right text-xs text-slate-400"></i>
-                            </div>
-                        </a>
-                        <div class="hero-link-sub">
-                            <a href="#projects" data-preview="projects-litesta" data-i18n="projects-ego4d">Ego4D-LiteSTA
-                                <span class="short-excerpt" data-i18n="projects-ego4d-excerpt">Egocentric interaction anticipation.</span>
-                            </a>
-                            <a href="#projects" data-preview="projects-bayesian" data-i18n="projects-bayesian">Bayesian Regression
-                                <span class="short-excerpt" data-i18n="projects-bayesian-excerpt">Ordinal regression for obesity prediction.</span>
-                            </a>
-                        </div>
-                    </div>
+<section class="thesis" id="thesis">
+  <div class="wrap">
+    <p class="kicker" data-i18n="thesis-kicker">MSc thesis, 2026</p>
+    <h2>Ego4D-LiteSTA</h2>
+    <p class="lead" data-i18n="thesis-lead">Given a moment of first-person video, which object will the person use next, what will they do with it, and when will contact happen? I built a three-stage PyTorch pipeline that answers all three and studied how cheaply it can run.</p>
 
-                    <div class="hero-link" data-preview="skills">
-                        <a class="hero-link-main" href="#skills">
-                            <div class="hero-link-title">
-                                <span><i class="fas fa-layer-group text-brand-accent"></i> <span data-i18n="menu-skills">Skills</span></span>
-                                <i class="fas fa-chevron-right text-xs text-slate-400"></i>
-                            </div>
-                        </a>
-                        <div class="hero-link-sub">
-                            <a href="#skills" data-preview="skills-ml" data-i18n="skills-ml">Data Science & ML
-                                <span class="short-excerpt" data-i18n="skills-ml-excerpt">Models, pipelines, and evaluation.</span>
-                            </a>
-                            <a href="#skills" data-preview="skills-bi" data-i18n="skills-bi">BI & Automation
-                                <span class="short-excerpt" data-i18n="skills-bi-excerpt">Power BI, dashboards, reporting.</span>
-                            </a>
-                        </div>
-                    </div>
+    <ol class="pipe">
+      <li>
+        <h3 data-i18n="pipe-a-h">Find candidates</h3>
+        <p data-i18n="pipe-a">A fine-tuned YOLOv8 detector proposes six objects per frame.</p>
+        <p class="num">67.8%<span data-i18n="pipe-a-n">Recall@6</span></p>
+      </li>
+      <li>
+        <h3 data-i18n="pipe-b-h">Predict the interaction</h3>
+        <p data-i18n="pipe-b">A transformer fusion head predicts object, action and time to contact. ResNet18 features beat VideoMAE in this setup.</p>
+        <p class="num">+7.19<span data-i18n="pipe-b-n">points of candidate mAP, ResNet18 over VideoMAE</span></p>
+      </li>
+      <li>
+        <h3 data-i18n="pipe-c-h">Make it faster</h3>
+        <p data-i18n="pipe-c">Token pruning at inference, with no retraining, kept about 99.9% of baseline candidate mAP in the pruning experiment.</p>
+        <p class="num">−42%<span data-i18n="pipe-c-n">latency, from 40.7 to 23.6 ms</span></p>
+      </li>
+    </ol>
 
-                    <div class="hero-link" data-preview="experience">
-                        <a class="hero-link-main" href="#experience">
-                            <div class="hero-link-title">
-                                <span><i class="fas fa-briefcase text-brand-accent"></i> <span data-i18n="menu-experience">Experience</span></span>
-                                <i class="fas fa-chevron-right text-xs text-slate-400"></i>
-                            </div>
-                        </a>
-                        <div class="hero-link-sub">
-                            <a href="#experience" data-preview="experience-allianz" data-i18n="exp-allianz">Allianz Trade
-                                <span class="short-excerpt" data-i18n="exp-allianz-excerpt">Data analyst — enterprise reporting.</span>
-                            </a>
-                            <a href="#experience" data-preview="experience-rasoul" data-i18n="exp-rasoul">Rasoul
-                                <span class="short-excerpt" data-i18n="exp-rasoul-excerpt">Retail trade data analysis.</span>
-                            </a>
-                        </div>
-                    </div>
+    <p class="note" data-i18n="thesis-note">Full interaction prediction remains hard: the class-weighted model reaches 4.81% overall top-5 mAP, and 15.28% on nouns. Rare objects and hidden hands are the main failure cases.</p>
+    <p class="links"><a href="https://github.com/saeedzns/Ego4d-LiteSTA" data-i18n="link-thesis">Code, results and thesis figures</a></p>
+  </div>
+</section>
 
-                    <div class="hero-link" data-preview="education">
-                        <a class="hero-link-main" href="#education">
-                            <div class="hero-link-title">
-                                <span><i class="fas fa-graduation-cap text-brand-accent"></i> <span data-i18n="menu-education">Education</span></span>
-                                <i class="fas fa-chevron-right text-xs text-slate-400"></i>
-                            </div>
-                        </a>
-                        <div class="hero-link-sub">
-                            <a href="#education" data-preview="education-sapienza" data-i18n="edu-sapienza">Sapienza University
-                                <span class="short-excerpt" data-i18n="edu-sapienza-excerpt">MSc in Data Science.</span>
-                            </a>
-                            <a href="#education" data-preview="education-thesis" data-i18n="edu-thesis">MSc Data Science
-                                <span class="short-excerpt" data-i18n="edu-thesis-excerpt">Thesis: Ego4D-LiteSTA.</span>
-                            </a>
-                        </div>
-                    </div>
-                </aside>
+<section class="wrap" id="research">
+  <h2 data-i18n="research-h">Research by theme</h2>
 
-                <div class="hero-stage flex-1 w-full fade-in">
-                    <div id="hero-stage-default" class="hero-stage-layer hero-stage-default text-center lg:text-left">
-                        <!-- Role badges -->
-                        <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 mb-5 rounded-full bg-white/80 border border-slate-200 shadow-sm px-3 py-2 backdrop-blur">
-                            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-[0.18em] bg-brand-accent/10 text-brand-accent">
-                                <span class="w-1.5 h-1.5 rounded-full bg-brand-accent"></span> <span data-i18n="hero-data-science">Data Science</span>
-                            </span>
-                            <span class="hidden sm:block w-px h-5 bg-slate-200"></span>
-                            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-[0.18em] text-slate-700">
-                                <i class="fas fa-brain text-brand-accent text-xs"></i> <span data-i18n="hero-ml">Machine Learning</span>
-                            </span>
-                            <span class="hidden sm:block w-px h-5 bg-slate-200"></span>
-                            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-[0.18em] text-slate-500">
-                                <i class="fas fa-eye text-brand-accent text-xs"></i> <span data-i18n="hero-cv">Computer Vision</span>
-                            </span>
-                        </div>
+  <div class="theme">
+    <h3 class="theme-h" data-i18n="t1">Trustworthy AI and evaluation</h3>
+    <div class="items">
+      <article class="wide">
+        <h4>RelianceGuard</h4>
+        <p data-i18n="rg-1">When a radiologist can re-check only some AI-assisted decisions, which ones should they be? A retrospective benchmark on public data from 227 radiologists and 324 chest X-rays, tested on 1,701 held-out reads.</p>
+        <p class="find" data-i18n="rg-2">Sending doctors the cases the AI was least sure about did worse than no review. No policy clearly beat the AI alone.</p>
+        <figure>
+          <img src="assets/img/relianceguard-budget-curves.svg" width="497" height="339" loading="lazy" data-i18n-alt="rg-alt" alt="Line chart of mean Brier loss against review budget. Routing by AI uncertainty has the highest loss; learned deferral and value of review stay close to the AI-alone line up to a 25% budget.">
+          <figcaption data-i18n="rg-cap">Prediction error by share of cases reviewed. Lower is better.</figcaption>
+        </figure>
+        <p class="links"><a href="https://github.com/saeedzns/relianceguard" data-i18n="link-rg">RelianceGuard code and report</a></p>
+      </article>
+      <article>
+        <h4>SignEval</h4>
+        <p data-i18n="se-1">Can the motion metrics used on signing avatars hide errors? A frozen protocol of 4,800 paired comparisons on 150 synthetic motion sequences.</p>
+        <p class="find" data-i18n="se-2">Time alignment concealed 91–99% of the error caused by delay, and missing data could make scores look better.</p>
+        <p class="links"><a href="https://github.com/saeedzns/signeval-framework" data-i18n="link-se">SignEval code</a></p>
+      </article>
+    </div>
+  </div>
 
-                        <!-- Main heading -->
-                        <h1 class="text-4xl lg:text-6xl font-display font-black text-brand-primary mb-5 leading-[0.95]" data-i18n="hero-name">
-                            Saeed<br>
-                            <span class="text-brand-accent">Zohoorian</span>
-                        </h1>
+  <div class="theme">
+    <h3 class="theme-h" data-i18n="t2">Bayesian and statistical modelling</h3>
+    <div class="items">
+      <article>
+        <h4 data-i18n="bo-h">Bayesian ordinal regression</h4>
+        <p data-i18n="bo-1">Bayesian (R, JAGS) and frequentist models of ordered obesity levels on 2,111 records, most of them synthetic in the source dataset. Checked with MCMC diagnostics, posterior predictive checks, WAIC and PSIS-LOO.</p>
+        <p class="find" data-i18n="bo-2">The Bayesian partial proportional odds model reached 94.9% accuracy and a Brier score of 0.0837.</p>
+        <p class="links"><a href="https://github.com/saeedzns/Bayesian-Ordinal-Regression-for-Obesity-Level-Prediction" data-i18n="link-bo">Ordinal regression code</a></p>
+      </article>
+    </div>
+  </div>
 
-                        <!-- Lead text -->
-                        <p class="text-base lg:text-lg text-slate-600 max-w-2xl mb-8 leading-relaxed mx-auto lg:mx-0" data-i18n="hero-lead">
-                            Data Science graduate from Sapienza University with professional experience building practical data systems using Python, SQL, Power BI, and machine learning. Specialized in computer vision, Bayesian modeling, data engineering, and business intelligence.
-                        </p>
+  <div class="theme">
+    <h3 class="theme-h" data-i18n="t3">Simulation and decision support</h3>
+    <div class="items">
+      <article>
+        <h4>BorderCare-Sim</h4>
+        <p data-i18n="bc-1">When should two border regions share hospital capacity? Discrete-event simulation and optimisation of a fictional network: 10 scenarios, 4 policies, 12,000 runs.</p>
+        <p class="find" data-i18n="bc-2">Sharing clearly helped in 5 of 10 scenarios. Overall gains could hide losses for the region receiving patients.</p>
+        <p class="links"><a href="https://github.com/saeedzns/bordercare-sim" data-i18n="link-bc">BorderCare-Sim code and report</a></p>
+      </article>
+      <article>
+        <h4>CircularMatch</h4>
+        <p data-i18n="cm-1">Is it better to reserve reclaimed building material early or to store it in regional hubs? An agent-based model with 31,200 synthetic simulations.</p>
+        <p class="find" data-i18n="cm-2">Hubs raised fulfilment by 4.86 points at about 2.7 times the logistics cost. Early reservation lowered it by 2.74 points.</p>
+        <p class="links"><a href="https://github.com/saeedzns/circularmatch-simulation" data-i18n="link-cm">CircularMatch code</a></p>
+      </article>
+    </div>
+  </div>
 
-                        <!-- Stats cards -->
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl mb-8 mx-auto lg:mx-0">
-                            <div class="glass-card rounded-2xl p-4 border border-white shadow-sm">
-                                <p class="text-2xl font-display font-black text-brand-primary" data-i18n="hero-years">1+</p>
-                                <p class="text-xs font-bold uppercase tracking-widest text-slate-400" data-i18n="hero-years-label">Years Professional</p>
-                            </div>
-                            <div class="glass-card rounded-2xl p-4 border border-white shadow-sm">
-                                <p class="text-2xl font-display font-black text-brand-primary" data-i18n="hero-demos">3+</p>
-                                <p class="text-xs font-bold uppercase tracking-widest text-slate-400" data-i18n="hero-demos-label">Live ML Demos</p>
-                            </div>
-                            <div class="glass-card rounded-2xl p-4 border border-white shadow-sm">
-                                <p class="text-2xl font-display font-black text-brand-primary" data-i18n="hero-msc">MSc</p>
-                                <p class="text-xs font-bold uppercase tracking-widest text-slate-400" data-i18n="hero-msc-label">Data Science</p>
-                            </div>
-                        </div>
+  <div class="theme">
+    <h3 class="theme-h" data-i18n="t4">Machine learning foundations and tooling</h3>
+    <div class="items">
+      <article>
+        <h4 data-i18n="rn-h">Character-level RNN in pure JAX</h4>
+        <p data-i18n="rn-1">A recurrent language model for dialogue without Flax or Optax: manual Adam, learning-rate schedule, and evaluation by loss and perplexity.</p>
+        <p class="links"><a href="https://github.com/saeedzns/Dialog-Autoregressive-Modeling-RNN" data-i18n="link-rn">RNN notebook</a></p>
+      </article>
+      <article>
+        <h4>RiskML</h4>
+        <p data-i18n="rm-1">A reproducible credit-risk workflow comparing logistic regression and XGBoost, with PostgreSQL, MLflow, FastAPI, SHAP, Docker and automated tests.</p>
+        <p class="links"><a href="https://github.com/saeedzns/riskml-platform" data-i18n="link-rm">RiskML code</a></p>
+      </article>
+    </div>
+  </div>
 
-                        <!-- CTA Buttons -->
-                        <div class="flex flex-wrap justify-center lg:justify-start gap-4 print:hidden">
-                            <a href="#projects" class="group flex items-center gap-3 bg-brand-primary text-white px-8 py-4 rounded-2xl hover:bg-brand-accent transition-all shadow-lg hover:shadow-brand-accent/20">
-                                <i class="fas fa-diagram-project"></i>
-                                <span class="font-semibold" data-i18n="hero-view-projects">View Projects</span>
-                            </a>
-                            <a href="https://github.com/saeedzns" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 bg-white border border-slate-200 px-8 py-4 rounded-2xl hover:border-brand-accent transition-all group">
-                                <i class="fab fa-github text-brand-accent group-hover:scale-110 transition-transform"></i>
-                                <span class="font-semibold" data-i18n="hero-github">GitHub</span>
-                            </a>
-                            <a href="https://www.linkedin.com/in/saeed-zohoorian-631a80158/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 bg-white border border-slate-200 px-8 py-4 rounded-2xl hover:border-brand-accent transition-all group">
-                                <i class="fab fa-linkedin text-brand-accent group-hover:scale-110 transition-transform"></i>
-                                <span class="font-semibold" data-i18n="hero-linkedin">LinkedIn</span>
-                            </a>
-                        </div>
-                    </div>
+  <p class="note" data-i18n="ai-note">RelianceGuard, SignEval, BorderCare-Sim, CircularMatch and RiskML are independent 2026 projects that I directed with substantial help from AI coding assistants. They are not peer reviewed. SignEval, BorderCare-Sim and CircularMatch use synthetic data only.</p>
+</section>
 
-                    <div id="hero-stage-detail" class="hero-stage-layer hero-stage-detail"></div>
-                </div>
-            </div>
-        </div>
-    </header>
+<section class="wrap" id="background">
+  <h2 data-i18n="bg-h">Background</h2>
+  <div class="cols">
+    <div>
+      <h3 data-i18n="edu-h">Education</h3>
+      <dl class="cv">
+        <dt data-i18n="edu1-d">2020 – 2026</dt>
+        <dd><strong data-i18n="edu1-t">MSc Data Science</strong><span data-i18n="edu1-p">Sapienza University of Rome</span><span data-i18n="edu1-x">Selected grades: Statistical Methods 30/30, Neural Networks 30/30</span></dd>
+        <dt data-i18n="edu2-d">2010 – 2015</dt>
+        <dd><strong data-i18n="edu2-t">BSc Statistics</strong><span>Imam Khomeini International University</span></dd>
+      </dl>
+      <h3 data-i18n="award-h">Award</h3>
+      <dl class="cv">
+        <dt>2022</dt>
+        <dd><strong data-i18n="award-t">Winner, Image Classification with Real World Data Distributions</strong><span>Leonardo Labs / Sapienza</span></dd>
+      </dl>
+    </div>
+    <div>
+      <h3 data-i18n="exp-h">Experience</h3>
+      <dl class="cv">
+        <dt data-i18n="exp1-d">May 2023 – Apr 2024</dt>
+        <dd><strong data-i18n="exp1-t">Data Analyst Intern</strong><span data-i18n="exp1-p">Allianz Trade, Rome</span><span data-i18n="exp1-x">Automated recurring reports with Power BI and VBA, analysed business data with SQL and Python, built dashboards for the Middle East, Europe and Africa, and trained colleagues on BI tools.</span></dd>
+        <dt data-i18n="exp2-d">Apr 2015 – Apr 2018</dt>
+        <dd><strong data-i18n="exp2-t">Data Analyst</strong><span data-i18n="exp2-p">Rasoul stores, Tehran</span><span data-i18n="exp2-x">Analysed trade and customer data from four electronics stores.</span></dd>
+      </dl>
+    </div>
+  </div>
+  <dl class="skills">
+    <dt data-i18n="sk1-t">Vision and ML</dt><dd data-i18n="sk1">PyTorch, OpenCV, JAX, scikit-learn, object detection, transfer learning, inference optimisation</dd>
+    <dt data-i18n="sk2-t">Statistics</dt><dd data-i18n="sk2">Bayesian inference, MCMC, ordinal regression, calibration, bootstrap uncertainty, model comparison</dd>
+    <dt data-i18n="sk3-t">Programming and data</dt><dd data-i18n="sk3">Python, R, SQL, PostgreSQL, Git, Docker, pytest, Power BI, Excel, VBA</dd>
+    <dt data-i18n="sk4-t">Languages</dt><dd data-i18n="sk4">English (professional), Italian (intermediate), Polish (elementary), Persian (native), learning Dutch</dd>
+  </dl>
+</section>
+</main>
 
-    <main class="container mx-auto px-6 pb-32">
-
-        <!-- About Section -->
-        <section id="about" class="mb-24">
-            <div class="bg-white rounded-3xl p-8 border border-slate-100 shadow-sm">
-                <h2 class="text-3xl font-display font-black text-brand-primary mb-6" data-i18n="about-title">About</h2>
-                <div class="space-y-4 text-slate-600 leading-relaxed">
-                    <p data-i18n="about-text-1">
-                        I am a Data Scientist based in Rome with experience as a Data Analyst at Allianz Trade, where I worked with Python, SQL, Power BI, Excel, VBA, IBM Impromptu, and Microsoft Access to automate reporting workflows and support data-driven decisions.
-                    </p>
-                    <p data-i18n="about-text-2">
-                        My technical focus is applied data science: building reproducible projects, developing dashboards and reporting pipelines, preparing structured data, and deploying interactive demos for machine learning, computer vision, Bayesian modeling, NLP, and information retrieval.
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Projects Section -->
-        <section id="projects" class="mb-24">
-            <!-- Section Header -->
-            <div class="relative mb-14">
-                <div class="absolute -top-4 left-0 flex items-center gap-2 print:hidden">
-                    <span class="w-8 h-px bg-brand-accent"></span>
-                    <span class="w-2 h-2 rounded-full bg-brand-accent"></span>
-                    <span class="w-1.5 h-1.5 rounded-full bg-brand-accent/40"></span>
-                </div>
-
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start pt-6">
-                    <div class="lg:col-span-7">
-                        <div class="flex items-center gap-3 mb-5">
-                            <span class="text-xs font-black text-brand-accent uppercase tracking-[0.3em]" data-i18n="section-projects">
-                                Selected Work
-                            </span>
-                            <span class="px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-widest bg-brand-accent/10 text-brand-accent border border-brand-accent/20" data-i18n="projects-count">
-                                6 Projects
-                            </span>
-                        </div>
-                        <h2 class="text-4xl lg:text-5xl font-display font-black text-brand-primary tracking-tight leading-[1.05]" data-i18n="projects-heading">
-                            Building intelligent data systems
-                            <span class="relative inline-block">
-                                <span class="relative z-10 text-brand-accent">end&#8209;to&#8209;end</span>
-                                <span class="absolute bottom-1 left-0 w-full h-3 bg-brand-accent/15 -z-0 rounded-sm"></span>
-                            </span>
-                        </h2>
-                    </div>
-
-                    <div class="lg:col-span-5">
-                        <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm">
-                            <p class="text-[11px] font-black uppercase tracking-[0.25em] text-slate-400 mb-4">
-                                Focus Areas
-                            </p>
-                            <div class="grid grid-cols-2 gap-x-5 gap-y-3">
-                                <div class="flex items-center gap-2.5">
-                                    <i class="fas fa-eye text-brand-accent text-xs"></i>
-                                    <span class="text-sm font-semibold text-slate-700" data-i18n="focus-cv">Computer Vision</span>
-                                </div>
-                                <div class="flex items-center gap-2.5">
-                                    <i class="fas fa-chart-line text-brand-accent text-xs"></i>
-                                    <span class="text-sm font-semibold text-slate-700" data-i18n="focus-bayes">Bayesian Stats</span>
-                                </div>
-                                <div class="flex items-center gap-2.5">
-                                    <i class="fas fa-search text-brand-accent text-xs"></i>
-                                    <span class="text-sm font-semibold text-slate-700" data-i18n="focus-ir">Information Retrieval</span>
-                                </div>
-                                <div class="flex items-center gap-2.5">
-                                    <i class="fas fa-database text-brand-accent text-xs"></i>
-                                    <span class="text-sm font-semibold text-slate-700" data-i18n="focus-de">Data Engineering</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Featured Project -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
-                <article class="project-card lg:col-span-2 bg-white rounded-3xl p-8 border border-slate-100 shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden relative">
-                    <div class="absolute top-0 right-0 w-72 h-72 bg-brand-accent/5 rounded-full blur-3xl translate-x-24 -translate-y-24"></div>
-                    <div class="relative grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-                        <div class="lg:col-span-2">
-                            <div class="flex items-center gap-4 mb-6">
-                                <div class="project-icon w-14 h-14 rounded-2xl bg-brand-accent text-white flex items-center justify-center transition-transform duration-300">
-                                    <i class="fas fa-video text-2xl"></i>
-                                </div>
-                                <div>
-                                    <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-accent/10 text-brand-accent" data-i18n="featured-capstone">Featured Capstone</span>
-                                    <h3 class="text-2xl font-display font-black text-brand-primary mt-3">Ego4D-LiteSTA</h3>
-                                </div>
-                            </div>
-                            <p class="text-slate-600 leading-relaxed mb-6">
-                                Lightweight three-track computer vision pipeline for egocentric interaction anticipation. Predicts interaction object, action, and time-to-contact while reducing latency for real-time egocentric video understanding. Demonstrates mastery of modern deep learning and computer vision techniques.
-                            </p>
-                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-                                <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100">
-                                    <p class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 mb-1">
-                                        Focus</p>
-                                    <p class="font-bold text-brand-primary">Egocentric Vision</p>
-                                </div>
-                                <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100">
-                                    <p class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 mb-1">
-                                        Task</p>
-                                    <p class="font-bold text-brand-primary">Interaction Prediction</p>
-                                </div>
-                                <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100">
-                                    <p class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 mb-1">
-                                        Impact</p>
-                                    <p class="font-bold text-brand-primary">Reduced Latency</p>
-                                </div>
-                            </div>
-                            <div class="flex flex-wrap gap-2">
-                                <span class="px-3 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-lg">Python</span>
-                                <span class="px-3 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-lg">PyTorch</span>
-                                <span class="px-3 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-lg">Computer Vision</span>
-                                <span class="px-3 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-lg">Object Detection</span>
-                                <span class="px-3 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-lg">Egocentric AI</span>
-                                <span class="px-3 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-lg">Gradio</span>
-                            </div>
-                            <p class="text-sm text-slate-500 leading-relaxed mt-5 bg-blue-50/60 border border-blue-100 rounded-2xl p-4">
-                                Featured for demonstrating advanced computer vision, real-time processing, and practical egocentric AI understanding—the perfect capstone for a professional Data Science portfolio.
-                            </p>
-                        </div>
-                        <div class="bg-brand-primary rounded-3xl p-6 text-white shadow-xl">
-                            <p class="text-[10px] font-black uppercase tracking-[0.25em] text-brand-accent mb-4">
-                                Project Links
-                            </p>
-                            <div class="space-y-3 print:hidden">
-                                <a href="https://github.com/saeedzns/Ego4d-LiteSTA" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between bg-white/10 hover:bg-brand-accent rounded-2xl p-4 transition-all group">
-                                    <span class="font-bold">
-                                        <i class="fab fa-github mr-2"></i>
-                                        GitHub Code
-                                    </span>
-                                    <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
-                                </a>
-                                <a href="https://huggingface.co/spaces/saeedzns/ego4d-litesta-demo" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between bg-white/10 hover:bg-brand-accent rounded-2xl p-4 transition-all group">
-                                    <span class="font-bold">
-                                        <i class="fas fa-play-circle mr-2"></i>
-                                        Live Demo
-                                    </span>
-                                    <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-            </div>
-
-            <!-- Other Projects Grid -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                <!-- Bayesian Regression -->
-                <article class="project-card bg-white rounded-3xl p-8 border border-slate-100 shadow-sm hover:shadow-md transition-all duration-300">
-                    <div class="project-icon w-14 h-14 rounded-2xl bg-brand-accent/10 text-brand-accent flex items-center justify-center mb-6 transition-transform duration-300">
-                        <i class="fas fa-sigma text-2xl"></i>
-                    </div>
-                    <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-accent/10 text-brand-accent">
-                        Bayesian Statistics
-                    </span>
-                    <h3 class="text-2xl font-display font-black text-brand-primary mt-4 mb-4">
-                        Bayesian Ordinal Regression for Obesity Prediction
-                    </h3>
-                    <p class="text-slate-600 leading-relaxed mb-5">
-                        Statistical modeling comparing proportional odds and partial proportional odds approaches for obesity category prediction with focus on calibration, interpretability, and model fit.
-                    </p>
-                    <div class="flex flex-wrap gap-2 mb-6">
-                        <span class="px-3 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-lg">Bayesian Inference</span>
-                        <span class="px-3 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-lg">Ordinal Regression</span>
-                        <span class="px-3 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-lg">Statistical Modeling</span>
-                        <span class="px-3 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-lg">Streamlit</span>
-                    </div>
-                    <div class="flex gap-4">
-                        <a href="https://github.com/saeedzns/Bayesian-Ordinal-Regression-for-Obesity-Level-Prediction" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-bold text-brand-accent hover:gap-3 transition-all print:hidden">
-                            View on GitHub <i class="fas fa-external-link-alt text-xs"></i>
-                        </a>
-                        <a href="https://bayesian-ordinal-regression-for-obesity-level-prediction-vqsdg.streamlit.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-bold text-brand-accent hover:gap-3 transition-all print:hidden">
-                            Live Demo <i class="fas fa-external-link-alt text-xs"></i>
-                        </a>
-                    </div>
-                </article>
-
-                <!-- Search Engine -->
-                <article class="project-card bg-white rounded-3xl p-8 border border-slate-100 shadow-sm hover:shadow-md transition-all duration-300">
-                    <div class="project-icon w-14 h-14 rounded-2xl bg-brand-accent/10 text-brand-accent flex items-center justify-center mb-6 transition-transform duration-300">
-                        <i class="fas fa-book text-2xl"></i>
-                    </div>
-                    <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-accent/10 text-brand-accent">
-                        Information Retrieval
-                    </span>
-                    <h3 class="text-2xl font-display font-black text-brand-primary mt-4 mb-4">
-                        ADM_HW3 Book Search Engine
-                    </h3>
-                    <p class="text-slate-600 leading-relaxed mb-5">
-                        Information retrieval project built around book search, indexing, text processing, and ranking. Converted into an interactive Streamlit demo for querying and exploring results.
-                    </p>
-                    <div class="flex flex-wrap gap-2 mb-6">
-                        <span class="px-3 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-lg">Information Retrieval</span>
-                        <span class="px-3 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-lg">TF-IDF</span>
-                        <span class="px-3 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-lg">Search Engine</span>
-                        <span class="px-3 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-lg">Streamlit</span>
-                    </div>
-                    <div class="flex gap-4">
-                        <a href="https://github.com/saeedzns/ADM_HW3" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-bold text-brand-accent hover:gap-3 transition-all print:hidden">
-                            View on GitHub <i class="fas fa-external-link-alt text-xs"></i>
-                        </a>
-                        <a href="https://admhw3-thivglagzgpv9xp2f8dpcf.streamlit.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-bold text-brand-accent hover:gap-3 transition-all print:hidden">
-                            Live Demo <i class="fas fa-external-link-alt text-xs"></i>
-                        </a>
-                    </div>
-                </article>
-
-                <!-- Dialog RNN -->
-                <article class="project-card bg-white rounded-3xl p-8 border border-slate-100 shadow-sm hover:shadow-md transition-all duration-300">
-                    <div class="project-icon w-14 h-14 rounded-2xl bg-brand-accent/10 text-brand-accent flex items-center justify-center mb-6 transition-transform duration-300">
-                        <i class="fas fa-waveform-lines text-2xl"></i>
-                    </div>
-                    <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-accent/10 text-brand-accent">
-                        Deep Learning
-                    </span>
-                    <h3 class="text-2xl font-display font-black text-brand-primary mt-4 mb-4">
-                        Dialog Autoregressive Modeling RNN
-                    </h3>
-                    <p class="text-slate-600 leading-relaxed mb-5">
-                        Pure JAX character-level RNN for dialog generation and sequence modeling. Demonstrates mastery of autoregressive deep learning architectures.
-                    </p>
-                    <div class="flex flex-wrap gap-2 mb-6">
-                        <span class="px-3 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-lg">JAX</span>
-                        <span class="px-3 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-lg">RNN</span>
-                        <span class="px-3 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-lg">Deep Learning</span>
-                        <span class="px-3 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-lg">NLP</span>
-                    </div>
-                    <a href="https://github.com/saeedzns/Dialog-Autoregressive-Modeling-RNN" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-bold text-brand-accent hover:gap-3 transition-all print:hidden">
-                        View on GitHub <i class="fas fa-external-link-alt text-xs"></i>
-                    </a>
-                </article>
-
-                <!-- Graph Algorithms -->
-                <article class="project-card bg-white rounded-3xl p-8 border border-slate-100 shadow-sm hover:shadow-md transition-all duration-300">
-                    <div class="project-icon w-14 h-14 rounded-2xl bg-brand-accent/10 text-brand-accent flex items-center justify-center mb-6 transition-transform duration-300">
-                        <i class="fas fa-network-wired text-2xl"></i>
-                    </div>
-                    <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-accent/10 text-brand-accent">
-                        Graph Algorithms
-                    </span>
-                    <h3 class="text-2xl font-display font-black text-brand-primary mt-4 mb-4">
-                        ADM-HW5: Wikipedia Hyperlinks
-                    </h3>
-                    <p class="text-slate-600 leading-relaxed mb-5">
-                        Network analysis and graph algorithms over Wikipedia hyperlink data. Demonstrates understanding of large-scale graph structures and algorithmic problem solving.
-                    </p>
-                    <div class="flex flex-wrap gap-2 mb-6">
-                        <span class="px-3 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-lg">Graph Algorithms</span>
-                        <span class="px-3 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-lg">Network Analysis</span>
-                        <span class="px-3 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-lg">Python</span>
-                    </div>
-                    <a href="https://github.com/saeedzns/ADM-HW5" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-bold text-brand-accent hover:gap-3 transition-all print:hidden">
-                        View on GitHub <i class="fas fa-external-link-alt text-xs"></i>
-                    </a>
-                </article>
-
-                <!-- All Repos -->
-                <article class="project-card bg-white rounded-3xl p-8 border border-slate-100 shadow-sm hover:shadow-md transition-all duration-300">
-                    <div class="project-icon w-14 h-14 rounded-2xl bg-brand-accent/10 text-brand-accent flex items-center justify-center mb-6 transition-transform duration-300">
-                        <i class="fas fa-archive text-2xl"></i>
-                    </div>
-                    <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-accent/10 text-brand-accent">
-                        More Projects
-                    </span>
-                    <h3 class="text-2xl font-display font-black text-brand-primary mt-4 mb-4">
-                        ADM Homework Archive
-                    </h3>
-                    <p class="text-slate-600 leading-relaxed mb-5">
-                        Algorithmic problem solving, notebooks, and data-mining assignments from Sapienza ADM coursework. Comprehensive collection demonstrating consistent engineering rigor.
-                    </p>
-                    <div class="flex flex-wrap gap-2 mb-6">
-                        <span class="px-3 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-lg">Algorithms</span>
-                        <span class="px-3 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-lg">Data Structures</span>
-                        <span class="px-3 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-lg">Python</span>
-                    </div>
-                    <a href="https://github.com/saeedzns?tab=repositories" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-bold text-brand-accent hover:gap-3 transition-all print:hidden">
-                        View All Repos <i class="fas fa-external-link-alt text-xs"></i>
-                    </a>
-                </article>
-            </div>
-        </section>
-
-        <!-- Skills Section -->
-        <section id="skills" class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-24">
-            <div class="lg:col-span-2 bg-white rounded-3xl p-8 border border-slate-100 shadow-sm">
-                <h2 class="text-3xl font-display font-black text-brand-primary mb-8" data-i18n="skills-section-title">Skills & Expertise</h2>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div>
-                        <h3 class="text-sm font-bold uppercase tracking-wider text-brand-accent mb-3">Data Science & ML</h3>
-                        <p class="text-slate-600 text-sm">Python, Scikit-learn, PyTorch, TensorFlow, Keras, JAX, NumPy, Pandas, model evaluation, classification, regression, NLP, computer vision.</p>
-                    </div>
-                    <div>
-                        <h3 class="text-sm font-bold uppercase tracking-wider text-brand-accent mb-3">Data Engineering</h3>
-                        <p class="text-slate-600 text-sm">SQL, PostgreSQL, PySpark, Neo4j, data cleaning, preprocessing, web scraping, structured datasets, reproducible pipelines.</p>
-                    </div>
-                    <div>
-                        <h3 class="text-sm font-bold uppercase tracking-wider text-brand-accent mb-3">BI & Automation</h3>
-                        <p class="text-slate-600 text-sm">Power BI, IBM Cognos Impromptu, Excel, VBA, Microsoft Access, automated reporting, dashboards, workflow optimization.</p>
-                    </div>
-                    <div>
-                        <h3 class="text-sm font-bold uppercase tracking-wider text-brand-accent mb-3">Computer Vision</h3>
-                        <p class="text-slate-600 text-sm">Object detection, image classification, semantic segmentation, egocentric vision, CNNs, transfer learning, action anticipation.</p>
-                    </div>
-                    <div>
-                        <h3 class="text-sm font-bold uppercase tracking-wider text-brand-accent mb-3">Statistical Modeling</h3>
-                        <p class="text-slate-600 text-sm">Bayesian inference, ordinal regression, probabilistic modeling, model calibration, statistical analysis.</p>
-                    </div>
-                    <div>
-                        <h3 class="text-sm font-bold uppercase tracking-wider text-brand-accent mb-3">Cloud & Tools</h3>
-                        <p class="text-slate-600 text-sm">AWS, Git, GitHub, Hugging Face Spaces, Streamlit, Gradio, Jupyter, Google Colab.</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="bg-white rounded-3xl p-8 border border-slate-100 shadow-sm">
-                <h3 class="text-sm font-bold uppercase tracking-wider text-brand-accent mb-6">Tech Stack</h3>
-                <div class="space-y-4">
-                    <div class="flex items-center gap-3 p-4 bg-slate-50 rounded-2xl">
-                        <i class="fab fa-python text-2xl text-brand-accent"></i>
-                        <span class="font-semibold text-slate-700">Python</span>
-                    </div>
-                    <div class="flex items-center gap-3 p-4 bg-slate-50 rounded-2xl">
-                        <i class="fas fa-database text-2xl text-brand-accent"></i>
-                        <span class="font-semibold text-slate-700">SQL / PostgreSQL</span>
-                    </div>
-                    <div class="flex items-center gap-3 p-4 bg-slate-50 rounded-2xl">
-                        <i class="fas fa-cube text-2xl text-brand-accent"></i>
-                        <span class="font-semibold text-slate-700">PyTorch / TensorFlow</span>
-                    </div>
-                    <div class="flex items-center gap-3 p-4 bg-slate-50 rounded-2xl">
-                        <i class="fas fa-chart-bar text-2xl text-brand-accent"></i>
-                        <span class="font-semibold text-slate-700">Power BI</span>
-                    </div>
-                    <div class="flex items-center gap-3 p-4 bg-slate-50 rounded-2xl">
-                        <i class="fab fa-git text-2xl text-brand-accent"></i>
-                        <span class="font-semibold text-slate-700">Git / GitHub</span>
-                    </div>
-                    <div class="flex items-center gap-3 p-4 bg-slate-50 rounded-2xl">
-                        <i class="fas fa-cloud text-2xl text-brand-accent"></i>
-                        <span class="font-semibold text-slate-700">AWS / Cloud</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Experience Section -->
-        <section id="experience" class="mb-24">
-            <div class="mb-10">
-                <div class="flex items-center gap-3 mb-5">
-                    <span class="text-xs font-black text-brand-accent uppercase tracking-[0.3em]">
-                        Professional Background
-                    </span>
-                </div>
-                <h2 class="text-4xl font-display font-black text-brand-primary" data-i18n="exp-section-title">Experience</h2>
-            </div>
-
-            <div class="space-y-6">
-                <article class="bg-white rounded-3xl p-8 border border-slate-100 shadow-sm hover:shadow-md transition-all duration-300">
-                    <div class="flex items-start justify-between gap-6">
-                        <div class="flex-1">
-                            <div class="flex items-center gap-3 mb-3">
-                                <div class="w-3 h-3 rounded-full bg-brand-accent"></div>
-                                <h3 class="text-2xl font-display font-black text-brand-primary">Data Analyst</h3>
-                            </div>
-                            <p class="text-brand-accent font-semibold mb-2">Allianz Trade · Rome, Italy</p>
-                            <p class="text-slate-500 text-sm mb-4">May 2023 – Apr 2024</p>
-                            <ul class="space-y-2 text-slate-600 text-sm">
-                                <li><i class="fas fa-check text-brand-accent mr-2"></i>Analyzed business data using Python, SQL, Power BI, Excel, VBA, IBM Impromptu, and Microsoft Access.</li>
-                                <li><i class="fas fa-check text-brand-accent mr-2"></i>Built dashboards and reusable reports to reduce manual work and improve reporting efficiency.</li>
-                                <li><i class="fas fa-check text-brand-accent mr-2"></i>Supported international reporting across Middle East, Europe, and Africa business contexts.</li>
-                            </ul>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="bg-white rounded-3xl p-8 border border-slate-100 shadow-sm hover:shadow-md transition-all duration-300">
-                    <div class="flex items-start justify-between gap-6">
-                        <div class="flex-1">
-                            <div class="flex items-center gap-3 mb-3">
-                                <div class="w-3 h-3 rounded-full bg-brand-accent"></div>
-                                <h3 class="text-2xl font-display font-black text-brand-primary">Data Analyst</h3>
-                            </div>
-                            <p class="text-brand-accent font-semibold mb-2">Rasoul · Tehran, Iran</p>
-                            <p class="text-slate-500 text-sm mb-4">Apr 2015 – Apr 2018</p>
-                            <ul class="space-y-2 text-slate-600 text-sm">
-                                <li><i class="fas fa-check text-brand-accent mr-2"></i>Collected and analyzed trade and customer data from multiple electronics stores.</li>
-                                <li><i class="fas fa-check text-brand-accent mr-2"></i>Prepared Excel-based analysis from accounting software data to support business decisions.</li>
-                            </ul>
-                        </div>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <!-- Education Section -->
-        <section id="education" class="mb-24">
-            <div class="mb-10">
-                <div class="flex items-center gap-3 mb-5">
-                    <span class="text-xs font-black text-brand-accent uppercase tracking-[0.3em]">
-                        Education
-                    </span>
-                </div>
-                <h2 class="text-4xl font-display font-black text-brand-primary" data-i18n="edu-section-title">Education</h2>
-            </div>
-
-            <article class="bg-white rounded-3xl p-8 border border-slate-100 shadow-sm hover:shadow-md transition-all duration-300">
-                <div class="flex items-start justify-between gap-6">
-                    <div class="flex-1">
-                        <div class="flex items-center gap-3 mb-3">
-                            <div class="w-3 h-3 rounded-full bg-brand-accent"></div>
-                            <h3 class="text-2xl font-display font-black text-brand-primary">Master of Science in Data Science</h3>
-                        </div>
-                        <p class="text-brand-accent font-semibold mb-2">Sapienza University of Rome</p>
-                        <p class="text-slate-500 text-sm mb-4">Thesis: Ego4D-LiteSTA - Egocentric Interaction Anticipation</p>
-                        <p class="text-slate-600">Advanced coursework in machine learning, computer vision, statistical modeling, algorithms, data engineering, and information retrieval.</p>
-                    </div>
-                </div>
-            </article>
-        </section>
-    </main>
-
-    <!-- Footer -->
-    <footer class="bg-white border-t border-slate-100 py-8 print:hidden">
-        <div class="container mx-auto px-6">
-            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
-                <p class="text-sm text-slate-500">© <span id="year"></span> <span data-i18n="footer-copyright">Saeed Zohoorian. Built with HTML, Tailwind, & GitHub Pages.</span></p>
-                <div class="flex items-center gap-6">
-                    <a href="https://github.com/saeedzns" target="_blank" rel="noopener noreferrer" class="text-slate-500 hover:text-brand-accent transition-colors">
-                        <i class="fab fa-github text-xl"></i>
-                    </a>
-                    <a href="https://www.linkedin.com/in/saeed-zohoorian-631a80158/" target="_blank" rel="noopener noreferrer" class="text-slate-500 hover:text-brand-accent transition-colors">
-                        <i class="fab fa-linkedin text-xl"></i>
-                    </a>
-                    <a href="mailto:zns1992@gmail.com" class="text-slate-500 hover:text-brand-accent transition-colors">
-                        <i class="fas fa-envelope text-xl"></i>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <script>
-        const themeToggle = document.querySelector(".theme-toggle");
-        const heroStage = document.querySelector(".hero-stage");
-        const heroStageDetail = document.getElementById("hero-stage-detail");
-        const heroButtons = document.querySelectorAll(".hero-link");
-        const heroMainButtons = document.querySelectorAll(".hero-link-main");
-        const mobileToggle = document.querySelector(".mobile-menu-toggle");
-        const savedTheme = localStorage.getItem("theme");
-
-        const previewContent = {
-            projects: `
-                <div class="hero-detail-panel">
-                    <div class="relative overflow-hidden rounded-[2rem] bg-white border border-slate-100 shadow-[0_18px_48px_rgba(15,23,42,0.12)] p-8 lg:p-10">
-                        <div class="absolute top-0 right-0 w-72 h-72 bg-brand-accent/5 rounded-full blur-3xl translate-x-24 -translate-y-24"></div>
-                        <div class="relative grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-                            <div class="lg:col-span-2 text-left">
-                                <div class="flex items-center gap-4 mb-6">
-                                    <div class="w-14 h-14 rounded-2xl bg-brand-accent text-white flex items-center justify-center">
-                                        <i class="fas fa-video text-2xl"></i>
-                                    </div>
-                                    <div>
-                                        <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-accent/10 text-brand-accent">Featured Project</span>
-                                        <h2 class="text-3xl font-display font-black text-brand-primary mt-3">Ego4D-LiteSTA</h2>
-                                    </div>
-                                </div>
-                                <p class="text-slate-600 leading-relaxed mb-6">
-                                    Lightweight three-track computer vision pipeline for egocentric interaction anticipation. Predicts interaction object, action, and time-to-contact while reducing latency for real-time egocentric video understanding.
-                                </p>
-                                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-                                    <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100">
-                                        <p class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 mb-1">Focus</p>
-                                        <p class="font-bold text-brand-primary">Egocentric Vision</p>
-                                    </div>
-                                    <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100">
-                                        <p class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 mb-1">Task</p>
-                                        <p class="font-bold text-brand-primary">Interaction Prediction</p>
-                                    </div>
-                                    <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100">
-                                        <p class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 mb-1">Impact</p>
-                                        <p class="font-bold text-brand-primary">Reduced Latency</p>
-                                    </div>
-                                </div>
-                                <div class="flex flex-wrap gap-2">
-                                    <span class="px-3 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-lg">Python</span>
-                                    <span class="px-3 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-lg">PyTorch</span>
-                                    <span class="px-3 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-lg">Computer Vision</span>
-                                    <span class="px-3 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-lg">Object Detection</span>
-                                    <span class="px-3 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-lg">Egocentric AI</span>
-                                    <span class="px-3 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-lg">Gradio</span>
-                                </div>
-                            </div>
-                            <div class="bg-brand-primary rounded-3xl p-6 text-white shadow-xl">
-                                <p class="text-[10px] font-black uppercase tracking-[0.25em] text-brand-accent mb-4">Project Links</p>
-                                <div class="space-y-3">
-                                    <a href="https://github.com/saeedzns/Ego4d-LiteSTA" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between bg-white/10 hover:bg-brand-accent rounded-2xl p-4 transition-all group">
-                                        <span class="font-bold"><i class="fab fa-github mr-2"></i>GitHub Code</span>
-                                        <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
-                                    </a>
-                                    <a href="https://huggingface.co/spaces/saeedzns/ego4d-litesta-demo" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between bg-white/10 hover:bg-brand-accent rounded-2xl p-4 transition-all group">
-                                        <span class="font-bold"><i class="fas fa-play-circle mr-2"></i>Live Demo</span>
-                                        <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>`,
-            "projects-litesta": `
-                <div class="hero-detail-panel">
-                    <div class="relative overflow-hidden rounded-[2rem] bg-white border border-slate-100 shadow-[0_18px_48px_rgba(15,23,42,0.12)] p-8 lg:p-10">
-                        <div class="relative grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-                            <div class="lg:col-span-2 text-left">
-                                <p class="text-xs font-black uppercase tracking-[0.25em] text-brand-accent mb-3">Project Detail</p>
-                                <h2 class="text-3xl font-display font-black text-brand-primary mb-4">Ego4D-LiteSTA</h2>
-                                <p class="text-slate-600 leading-relaxed mb-6">Lightweight three-track computer vision pipeline for egocentric interaction anticipation. Predicts interaction object, action, and time-to-contact while reducing latency for real-time egocentric video understanding.</p>
-                                <div class="flex flex-wrap gap-2 mb-6">
-                                    <span class="px-3 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-lg">Python</span>
-                                    <span class="px-3 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-lg">PyTorch</span>
-                                    <span class="px-3 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-lg">Computer Vision</span>
-                                    <span class="px-3 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-lg">Egocentric AI</span>
-                                </div>
-                            </div>
-                            <div class="bg-brand-primary rounded-3xl p-6 text-white shadow-xl">
-                                <p class="text-[10px] font-black uppercase tracking-[0.25em] text-brand-accent mb-4">Project Links</p>
-                                <div class="space-y-3">
-                                    <a href="https://github.com/saeedzns/Ego4d-LiteSTA" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between bg-white/10 hover:bg-brand-accent rounded-2xl p-4 transition-all group">
-                                        <span class="font-bold"><i class="fab fa-github mr-2"></i>GitHub Code</span>
-                                        <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
-                                    </a>
-                                    <a href="https://huggingface.co/spaces/saeedzns/ego4d-litesta-demo" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between bg-white/10 hover:bg-brand-accent rounded-2xl p-4 transition-all group">
-                                        <span class="font-bold"><i class="fas fa-play-circle mr-2"></i>Live Demo</span>
-                                        <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>`,
-            "projects-bayesian": `
-                <div class="hero-detail-panel">
-                    <div class="relative overflow-hidden rounded-[2rem] bg-white border border-slate-100 shadow-[0_18px_48px_rgba(15,23,42,0.12)] p-8 lg:p-10">
-                        <div class="relative grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-                            <div class="lg:col-span-2 text-left">
-                                <p class="text-xs font-black uppercase tracking-[0.25em] text-brand-accent mb-3">Project Detail</p>
-                                <h2 class="text-3xl font-display font-black text-brand-primary mb-4">Bayesian Ordinal Regression</h2>
-                                <p class="text-slate-600 leading-relaxed mb-6">Statistical modeling comparing proportional odds and partial proportional odds approaches for obesity category prediction with focus on calibration, interpretability, and model fit.</p>
-                                <div class="flex flex-wrap gap-2 mb-6">
-                                    <span class="px-3 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-lg">Bayesian Inference</span>
-                                    <span class="px-3 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-lg">Ordinal Regression</span>
-                                    <span class="px-3 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-lg">Statistical Modeling</span>
-                                    <span class="px-3 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-lg">Streamlit</span>
-                                </div>
-                            </div>
-                            <div class="bg-brand-primary rounded-3xl p-6 text-white shadow-xl">
-                                <p class="text-[10px] font-black uppercase tracking-[0.25em] text-brand-accent mb-4">Project Links</p>
-                                <div class="space-y-3">
-                                    <a href="https://github.com/saeedzns/Bayesian-Ordinal-Regression-for-Obesity-Level-Prediction" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between bg-white/10 hover:bg-brand-accent rounded-2xl p-4 transition-all group">
-                                        <span class="font-bold"><i class="fab fa-github mr-2"></i>GitHub Code</span>
-                                        <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
-                                    </a>
-                                    <a href="https://bayesian-ordinal-regression-for-obesity-level-prediction-vqsdg.streamlit.app/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between bg-white/10 hover:bg-brand-accent rounded-2xl p-4 transition-all group">
-                                        <span class="font-bold"><i class="fas fa-play-circle mr-2"></i>Live Demo</span>
-                                        <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>`,
-            skills: `
-                <div class="hero-detail-panel">
-                    <div class="relative overflow-hidden rounded-[2rem] bg-white border border-slate-100 shadow-[0_18px_48px_rgba(15,23,42,0.12)] p-8 lg:p-10 text-left">
-                        <p class="text-xs font-black uppercase tracking-[0.25em] text-brand-accent mb-3">Skills</p>
-                        <h2 class="text-3xl font-display font-black text-brand-primary mb-4">Technical toolkit</h2>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-slate-600">
-                            <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100">Python, Scikit-learn, PyTorch, TensorFlow, JAX, Pandas, NumPy, NLP, CV</div>
-                            <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100">SQL, PostgreSQL, PySpark, Neo4j, data preprocessing, pipelines</div>
-                            <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100">Power BI, Excel, VBA, reporting automation, dashboards</div>
-                            <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100">AWS, GitHub, Streamlit, Gradio, Hugging Face, Colab</div>
-                        </div>
-                    </div>
-                </div>`,
-            "skills-ml": `
-                <div class="hero-detail-panel">
-                    <div class="relative overflow-hidden rounded-[2rem] bg-white border border-slate-100 shadow-[0_18px_48px_rgba(15,23,42,0.12)] p-8 lg:p-10 text-left">
-                        <p class="text-xs font-black uppercase tracking-[0.25em] text-brand-accent mb-3">Skills Detail</p>
-                        <h2 class="text-3xl font-display font-black text-brand-primary mb-4">Data Science & ML</h2>
-                        <p class="text-slate-600 leading-relaxed">Python, Scikit-learn, PyTorch, TensorFlow, JAX, NumPy, Pandas, model evaluation, classification, regression, NLP, computer vision.</p>
-                    </div>
-                </div>`,
-            "skills-bi": `
-                <div class="hero-detail-panel">
-                    <div class="relative overflow-hidden rounded-[2rem] bg-white border border-slate-100 shadow-[0_18px_48px_rgba(15,23,42,0.12)] p-8 lg:p-10 text-left">
-                        <p class="text-xs font-black uppercase tracking-[0.25em] text-brand-accent mb-3">Skills Detail</p>
-                        <h2 class="text-3xl font-display font-black text-brand-primary mb-4">BI & Automation</h2>
-                        <p class="text-slate-600 leading-relaxed">Power BI, IBM Cognos Impromptu, Excel, VBA, Microsoft Access, automated reporting, dashboards, workflow optimization.</p>
-                    </div>
-                </div>`,
-            experience: `
-                <div class="hero-detail-panel">
-                    <div class="relative overflow-hidden rounded-[2rem] bg-white border border-slate-100 shadow-[0_18px_48px_rgba(15,23,42,0.12)] p-8 lg:p-10 text-left">
-                        <p class="text-xs font-black uppercase tracking-[0.25em] text-brand-accent mb-3">Experience</p>
-                        <h2 class="text-3xl font-display font-black text-brand-primary mb-6">Professional background</h2>
-                        <div class="space-y-4">
-                            <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100">
-                                <h3 class="font-bold text-brand-primary">Data Analyst · Allianz Trade</h3>
-                                <p class="text-sm text-slate-500">Rome, Italy · May 2023 – Apr 2024</p>
-                            </div>
-                            <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100">
-                                <h3 class="font-bold text-brand-primary">Data Analyst · Rasoul</h3>
-                                <p class="text-sm text-slate-500">Tehran, Iran · Apr 2015 – Apr 2018</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>`,
-            "experience-allianz": `
-                <div class="hero-detail-panel">
-                    <div class="relative overflow-hidden rounded-[2rem] bg-white border border-slate-100 shadow-[0_18px_48px_rgba(15,23,42,0.12)] p-8 lg:p-10 text-left">
-                        <p class="text-xs font-black uppercase tracking-[0.25em] text-brand-accent mb-3">Experience Detail</p>
-                        <h2 class="text-3xl font-display font-black text-brand-primary mb-4">Data Analyst · Allianz Trade</h2>
-                        <p class="text-slate-600 leading-relaxed">Rome, Italy · May 2023 – Apr 2024. Analyzed business data using Python, SQL, Power BI, Excel, VBA, IBM Impromptu, and Microsoft Access.</p>
-                    </div>
-                </div>`,
-            "experience-rasoul": `
-                <div class="hero-detail-panel">
-                    <div class="relative overflow-hidden rounded-[2rem] bg-white border border-slate-100 shadow-[0_18px_48px_rgba(15,23,42,0.12)] p-8 lg:p-10 text-left">
-                        <p class="text-xs font-black uppercase tracking-[0.25em] text-brand-accent mb-3">Experience Detail</p>
-                        <h2 class="text-3xl font-display font-black text-brand-primary mb-4">Data Analyst · Rasoul</h2>
-                        <p class="text-slate-600 leading-relaxed">Tehran, Iran · Apr 2015 – Apr 2018. Collected and analyzed trade and customer data from multiple electronics stores.</p>
-                    </div>
-                </div>`,
-            education: `
-                <div class="hero-detail-panel">
-                    <div class="relative overflow-hidden rounded-[2rem] bg-white border border-slate-100 shadow-[0_18px_48px_rgba(15,23,42,0.12)] p-8 lg:p-10 text-left">
-                        <p class="text-xs font-black uppercase tracking-[0.25em] text-brand-accent mb-3">Education</p>
-                        <h2 class="text-3xl font-display font-black text-brand-primary mb-4">Sapienza University</h2>
-                        <p class="text-slate-600 mb-4">MSc in Data Science, with thesis work on Ego4D-LiteSTA and coursework in machine learning, computer vision, statistical modeling, algorithms, and information retrieval.</p>
-                        <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100">
-                            <p class="font-bold text-brand-primary">Thesis</p>
-                            <p class="text-sm text-slate-500">Ego4D-LiteSTA - Egocentric Interaction Anticipation</p>
-                        </div>
-                    </div>
-                </div>`,
-            "education-sapienza": `
-                <div class="hero-detail-panel">
-                    <div class="relative overflow-hidden rounded-[2rem] bg-white border border-slate-100 shadow-[0_18px_48px_rgba(15,23,42,0.12)] p-8 lg:p-10 text-left">
-                        <p class="text-xs font-black uppercase tracking-[0.25em] text-brand-accent mb-3">Education Detail</p>
-                        <h2 class="text-3xl font-display font-black text-brand-primary mb-4">Sapienza University of Rome</h2>
-                        <p class="text-slate-600 leading-relaxed">MSc in Data Science with coursework in machine learning, computer vision, statistical modeling, algorithms, data engineering, and information retrieval.</p>
-                    </div>
-                </div>`,
-            "education-thesis": `
-                <div class="hero-detail-panel">
-                    <div class="relative overflow-hidden rounded-[2rem] bg-white border border-slate-100 shadow-[0_18px_48px_rgba(15,23,42,0.12)] p-8 lg:p-10 text-left">
-                        <p class="text-xs font-black uppercase tracking-[0.25em] text-brand-accent mb-3">Education Detail</p>
-                        <h2 class="text-3xl font-display font-black text-brand-primary mb-4">Thesis</h2>
-                        <p class="text-slate-600 leading-relaxed">Ego4D-LiteSTA - Egocentric Interaction Anticipation, focused on lightweight video understanding and interaction prediction.</p>
-                    </div>
-                </div>`
-        };
-
-        const setTheme = (theme) => {
-            const isDark = theme === "dark";
-            document.body.setAttribute("data-theme", theme);
-            themeToggle.setAttribute("aria-pressed", String(isDark));
-            themeToggle.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
-            themeToggle.innerHTML = isDark
-                ? '<i class="fas fa-sun"></i><span>Light mode</span>'
-                : '<i class="fas fa-moon"></i><span>Dark mode</span>';
-            localStorage.setItem("theme", theme);
-        };
-
-        const initialTheme = savedTheme || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-        setTheme(initialTheme);
-
-        themeToggle.addEventListener("click", () => {
-            const nextTheme = document.body.getAttribute("data-theme") === "dark" ? "light" : "dark";
-            setTheme(nextTheme);
-        });
-
-        if (mobileToggle) {
-            mobileToggle.addEventListener('click', () => {
-                const isOpen = document.body.classList.toggle('mobile-menu-open');
-                mobileToggle.setAttribute('aria-pressed', String(isOpen));
-                mobileToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
-            });
-        }
-
-        const setPreview = (key) => {
-            if (!heroStage || !heroStageDetail || !previewContent[key]) {
-                return;
-            }
-            heroStage.classList.add("active");
-            heroStageDetail.classList.add("is-updating");
-            window.setTimeout(() => {
-                heroStageDetail.innerHTML = previewContent[key];
-                heroStageDetail.classList.remove("is-updating");
-            }, 90);
-        };
-
-        heroMainButtons.forEach((button) => {
-            const previewTarget = button.closest(".hero-link")?.dataset.preview || "";
-            button.addEventListener("mouseenter", () => {
-                if (window.innerWidth >= 1024) setPreview(previewTarget);
-            });
-            button.addEventListener("focusin", () => {
-                if (window.innerWidth >= 1024) setPreview(previewTarget);
-            });
-            // On small screens, tapping the main area toggles its submenu
-            button.addEventListener('click', (e) => {
-                if (window.innerWidth < 1024) {
-                    e.preventDefault();
-                    const parent = button.closest('.hero-link');
-                    const isOpen = parent.classList.toggle('open');
-                    parent.setAttribute('aria-expanded', String(isOpen));
-                    // close other open items
-                    document.querySelectorAll('.hero-link.open').forEach(el => {
-                        if (el !== parent) {
-                            el.classList.remove('open');
-                            el.setAttribute('aria-expanded', 'false');
-                        }
-                    });
-                }
-            });
-        });
-
-        heroButtons.forEach((button) => {
-            button.querySelectorAll(".hero-link-sub a").forEach((link) => {
-                const submenuPreview = link.dataset.preview || button.dataset.preview || "";
-                link.addEventListener("mouseenter", () => {
-                    if (window.innerWidth >= 1024) setPreview(submenuPreview);
-                });
-                link.addEventListener("focusin", () => {
-                    if (window.innerWidth >= 1024) setPreview(submenuPreview);
-                });
-            });
-        });
-
-        // Submenu click: on mobile navigate to section and close the menu; on desktop use preview behavior
-        document.querySelectorAll('.hero-link-sub a').forEach(link => {
-            link.addEventListener('click', (e) => {
-                if (window.innerWidth < 1024) {
-                    // allow default anchor navigation; just close overlays
-                    document.body.classList.remove('mobile-menu-open');
-                    document.querySelectorAll('.hero-link.open').forEach(el => el.classList.remove('open'));
-                    // let browser handle anchor scrolling
-                    return;
-                }
-                // Desktop: prevent default navigation and show preview instead
-                e.preventDefault();
-                const key = link.dataset.preview || '';
-                if (key) setPreview(key);
-            });
-        });
-
-        document.querySelector("#home").addEventListener("mouseleave", () => {
-            if (heroStage && heroStageDetail) {
-                heroStage.classList.remove("active");
-                heroStageDetail.classList.add("is-updating");
-                window.setTimeout(() => {
-                    heroStageDetail.innerHTML = "";
-                    heroStageDetail.classList.remove("is-updating");
-                }, 90);
-            }
-        });
-
-        // Language switching
-        const langBtns = document.querySelectorAll('.lang-btn');
-        const savedLang = localStorage.getItem('language') || 'en';
-
-        const translations = {
-            en: {
-                'nav-contact': 'Contact',
-                'hero-data-science': 'Data Science',
-                'hero-ml': 'Machine Learning',
-                'hero-cv': 'Computer Vision',
-                'hero-name': 'Saeed<br><span class="text-brand-accent">Zohoorian</span>',
-                'hero-lead': 'Data Science graduate from Sapienza University with professional experience building practical data systems using Python, SQL, Power BI, and machine learning. Specialized in computer vision, Bayesian modeling, data engineering, and business intelligence.',
-                'hero-years': '1+',
-                'hero-years-label': 'Years Professional',
-                'hero-demos': '3+',
-                'hero-demos-label': 'Live ML Demos',
-                'hero-msc': 'MSc',
-                'hero-msc-label': 'Data Science',
-                'hero-view-projects': 'View Projects',
-                'hero-github': 'GitHub',
-                'hero-linkedin': 'LinkedIn',
-                'menu-projects': 'Projects',
-                'menu-skills': 'Skills',
-                'menu-experience': 'Experience',
-                'menu-education': 'Education',
-                'projects-ego4d': 'Ego4D-LiteSTA',
-                'projects-ego4d-excerpt': 'Egocentric interaction anticipation.',
-                'projects-bayesian': 'Bayesian Regression',
-                'projects-bayesian-excerpt': 'Ordinal regression for obesity prediction.',
-                'skills-ml': 'Data Science & ML',
-                'skills-ml-excerpt': 'Models, pipelines, and evaluation.',
-                'skills-bi': 'BI & Automation',
-                'skills-bi-excerpt': 'Power BI, dashboards, reporting.',
-                'exp-allianz': 'Allianz Trade',
-                'exp-allianz-excerpt': 'Data analyst — enterprise reporting.',
-                'exp-rasoul': 'Rasoul',
-                'exp-rasoul-excerpt': 'Retail trade data analysis.',
-                'edu-sapienza': 'Sapienza University',
-                'edu-sapienza-excerpt': 'MSc in Data Science.',
-                'edu-thesis': 'MSc Data Science',
-                'edu-thesis-excerpt': 'Thesis: Ego4D-LiteSTA.',
-                'about-title': 'About',
-                'about-text-1': 'I am a Data Scientist based in Rome with experience as a Data Analyst at Allianz Trade, where I worked with Python, SQL, Power BI, Excel, VBA, IBM Impromptu, and Microsoft Access to automate reporting workflows and support data-driven decisions.',
-                'about-text-2': 'My technical focus is applied data science: building reproducible projects, developing dashboards and reporting pipelines, preparing structured data, and deploying interactive demos for machine learning, computer vision, Bayesian modeling, NLP, and information retrieval.',
-                'section-projects': 'Selected Work',
-                'projects-count': '6 Projects',
-                'projects-heading': 'Building intelligent data systems<span class="relative inline-block"><span class="relative z-10 text-brand-accent">end‐to‐end</span><span class="absolute bottom-1 left-0 w-full h-3 bg-brand-accent/15 -z-0 rounded-sm"></span></span>',
-                'focus-cv': 'Computer Vision',
-                'focus-bayes': 'Bayesian Stats',
-                'focus-ir': 'Information Retrieval',
-                'focus-de': 'Data Engineering',
-                'featured-capstone': 'Featured Capstone',
-                'skills-section-title': 'Skills & Expertise',
-                'exp-section-title': 'Experience',
-                'edu-section-title': 'Education',
-                'portfolio-focus': 'Portfolio Focus',
-                'portfolio-motto': 'Applied AI for real-world systems',
-                'portfolio-focus-1': 'Computer vision and egocentric interaction understanding',
-                'portfolio-focus-2': 'Bayesian modeling and statistical analysis',
-                'portfolio-focus-3': 'Data engineering, SQL, and reproducible pipelines',
-                'portfolio-focus-4': 'BI dashboards, reporting automation, and Power BI',
-                'portfolio-note': 'Data Science graduate from Sapienza University with practical experience in analytics, machine learning, and reporting automation.',
-                'footer-copyright': 'Saeed Zohoorian. Built with HTML, Tailwind, & GitHub Pages.'
-            },
-            it: {
-                'nav-contact': 'Contatti',
-                'hero-data-science': 'Scienza dei Dati',
-                'hero-ml': 'Machine Learning',
-                'hero-cv': 'Visione Artificiale',
-                'hero-name': 'Saeed<br><span class="text-brand-accent">Zohoorian</span>',
-                'hero-lead': 'Laureato in Data Science presso l\'Università Sapienza con esperienza professionale nella costruzione di sistemi dati pratici utilizzando Python, SQL, Power BI e machine learning. Specializzato in visione artificiale, modellazione bayesiana, ingegneria dei dati e business intelligence.',
-                'hero-years': '1+',
-                'hero-years-label': 'Anni di Esperienza',
-                'hero-demos': '3+',
-                'hero-demos-label': 'Demo ML Live',
-                'hero-msc': 'MSc',
-                'hero-msc-label': 'Data Science',
-                'hero-view-projects': 'Visualizza Progetti',
-                'hero-github': 'GitHub',
-                'hero-linkedin': 'LinkedIn',
-                'menu-projects': 'Progetti',
-                'menu-skills': 'Competenze',
-                'menu-experience': 'Esperienza',
-                'menu-education': 'Formazione',
-                'projects-ego4d': 'Ego4D-LiteSTA',
-                'projects-ego4d-excerpt': 'Anticipazione di interazioni egocentriche.',
-                'projects-bayesian': 'Regressione Bayesiana',
-                'projects-bayesian-excerpt': 'Regressione ordinale per previsione obesità.',
-                'skills-ml': 'Data Science & ML',
-                'skills-ml-excerpt': 'Modelli, pipeline e valutazione.',
-                'skills-bi': 'BI & Automazione',
-                'skills-bi-excerpt': 'Power BI, dashboard, report.',
-                'exp-allianz': 'Allianz Trade',
-                'exp-allianz-excerpt': 'Analista dati — reporting aziendale.',
-                'exp-rasoul': 'Rasoul',
-                'exp-rasoul-excerpt': 'Analisi dati commerciali retail.',
-                'edu-sapienza': 'Università Sapienza',
-                'edu-sapienza-excerpt': 'MSc in Data Science.',
-                'edu-thesis': 'MSc Data Science',
-                'edu-thesis-excerpt': 'Tesi: Ego4D-LiteSTA.',
-                'about-title': 'Chi Sono',
-                'about-text-1': 'Sono un Data Scientist con sede a Roma con esperienza come Analista Dati presso Allianz Trade, dove ho lavorato con Python, SQL, Power BI, Excel, VBA, IBM Impromptu e Microsoft Access per automatizzare i flussi di reporting e supportare decisioni data-driven.',
-                'about-text-2': 'La mia specializzazione tecnica è nella data science applicata: costruire progetti riproducibili, sviluppare dashboard e pipeline di reporting, preparare dati strutturati e distribuire demo interattive per machine learning, visione artificiale, modellazione bayesiana, NLP e information retrieval.',
-                'section-projects': 'Lavori Selezionati',
-                'projects-count': '6 Progetti',
-                'projects-heading': 'Costruire sistemi dati intelligenti<span class="relative inline-block"><span class="relative z-10 text-brand-accent">end‐to‐end</span><span class="absolute bottom-1 left-0 w-full h-3 bg-brand-accent/15 -z-0 rounded-sm"></span></span>',
-                'focus-cv': 'Visione Artificiale',
-                'focus-bayes': 'Statistica Bayesiana',
-                'focus-ir': 'Information Retrieval',
-                'focus-de': 'Ingegneria Dati',
-                'featured-capstone': 'Capstone Principale',
-                'skills-section-title': 'Competenze ed Esperienza',
-                'exp-section-title': 'Esperienza',
-                'edu-section-title': 'Formazione',
-                'portfolio-focus': 'Portfolio Focus',
-                'portfolio-motto': 'AI Applicata per Sistemi Reali',
-                'portfolio-focus-1': 'Visione artificiale e comprensione di interazioni egocentriche',
-                'portfolio-focus-2': 'Modellazione bayesiana e analisi statistica',
-                'portfolio-focus-3': 'Ingegneria dati, SQL e pipeline riproducibili',
-                'portfolio-focus-4': 'Dashboard BI, automazione reporting e Power BI',
-                'portfolio-note': 'Laureato in Data Science presso l\'Università Sapienza con esperienza pratica in analytics, machine learning e automazione di reporting.',
-                'footer-copyright': 'Saeed Zohoorian. Costruito con HTML, Tailwind e GitHub Pages.'
-            }
-        };
-
-        const setLanguage = (lang) => {
-            const trans = translations[lang];
-            if (!trans) return;
-            
-            // Update button active state
-            document.querySelectorAll('.lang-btn').forEach(btn => {
-                btn.classList.remove('bg-brand-accent', 'text-white');
-                btn.classList.add('bg-slate-200', 'text-slate-700');
-            });
-            document.querySelector(`[data-lang="${lang}"]`).classList.add('bg-brand-accent', 'text-white');
-            document.querySelector(`[data-lang="${lang}"]`).classList.remove('bg-slate-200', 'text-slate-700');
-            
-            // Update all elements with data-i18n attribute
-            document.querySelectorAll('[data-i18n]').forEach(el => {
-                const key = el.getAttribute('data-i18n');
-                if (trans[key]) {
-                    if (el.tagName === 'INPUT' || el.tagName === 'BUTTON') {
-                        el.placeholder = trans[key];
-                    } else {
-                        el.innerHTML = trans[key];
-                    }
-                }
-            });
-            
-            localStorage.setItem('language', lang);
-        };
-
-        // Initialize language
-        setLanguage(savedLang);
-        
-        // Language button listeners
-        langBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                const lang = btn.getAttribute('data-lang');
-                setLanguage(lang);
-            });
-        });
-
-        document.getElementById("year").textContent = new Date().getFullYear();
-    </script>
+<footer id="contact">
+  <div class="wrap">
+    <h2 data-i18n="contact-h">Contact</h2>
+    <p class="lead" data-i18n="contact-open">I am open to PhD, EngD, research and applied data roles, particularly in the Netherlands and Italy.</p>
+    <p><a class="mail" href="mailto:zns1992@gmail.com">zns1992@gmail.com</a></p>
+    <p class="links"><a href="https://www.linkedin.com/in/saeed-zohoorian">LinkedIn</a><a href="https://github.com/saeedzns">GitHub</a></p>
+  </div>
+</footer>
+<script src="script.js"></script>
 </body>
 </html>
