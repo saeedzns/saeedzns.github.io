@@ -4,8 +4,23 @@ const it = {
   "nav-thesis": "Tesi", "nav-research": "Ricerca", "nav-background": "Profilo", "nav-contact": "Contatti",
   "theme": "Tema",
   "hero-title": "Visione artificiale, statistica e IA affidabile.",
-  "hero-lead": "Sono Saeed Zohoorian, vivo a Roma e ho una laurea magistrale in Data Science alla Sapienza e una triennale in Statistica. Mi occupo di machine learning, modelli statistici e IA affidabile. Voglio capire quanto bene funziona un modello, perché, dove sbaglia e come può aiutare a decidere meglio in ambiti come sanità, ingegneria e finanza. Porto inoltre un anno di esperienza aziendale in Allianz Trade.",
+  "hero-lead": "Ho una laurea magistrale in Data Science alla Sapienza Università di Roma e una triennale in Statistica. I miei interessi spaziano tra machine learning, modelli statistici, IA spiegabile e processi decisionali intelligenti.",
   "cta-thesis": "Vedi i miei lavori",
+  "about-h": "Chi sono",
+  "about-list-h": "I miei interessi tecnici e di ricerca",
+  "about-1": "Nella tesi magistrale ho studiato il compromesso tra prestazioni predittive ed efficienza computazionale, sviluppando una pipeline leggera di deep learning per anticipare le interazioni con gli oggetti in video egocentrici.",
+  "about-2": "Mi interessa in particolare la ricerca interdisciplinare e il modo in cui i metodi statistici e computazionali possono affrontare problemi pratici in sanità, ingegneria, scienza, finanza e società.",
+  "about-3": "I miei recenti progetti di ricerca indipendenti, assistiti dall’IA, esplorano inferenza bayesiana, decisioni che tengono conto dell’incertezza, collaborazione uomo–IA, calibrazione delle probabilità, simulazione stocastica, ottimizzazione delle risorse e valutazione affidabile dell’IA.",
+  "about-4": "In questi progetti cerco di capire non solo quanto bene funzionano i modelli, ma anche perché si comportano così, dove sbagliano e come i loro risultati possono aiutare a decidere meglio.",
+  "about-5": "Ho inoltre un anno di esperienza professionale in Allianz Trade, dove ho lavorato con Python, SQL, Power BI e automazione dei report in un ambiente internazionale.",
+  "about-6": "Sono disponibile per opportunità di PhD, EngD, assistente di ricerca, research engineering e data science applicata, in particolare nei Paesi Bassi e in Italia.",
+  "int-1": "Machine learning, deep learning e visione artificiale",
+  "int-2": "Inferenza bayesiana e modelli statistici",
+  "int-3": "IA spiegabile, responsabile e affidabile",
+  "int-4": "Decisioni in condizioni di incertezza",
+  "int-5": "Simulazione stocastica e ottimizzazione",
+  "int-6": "Efficienza computazionale e calcolo scientifico",
+  "int-7": "Ricerca riproducibile e valutazione sperimentale",
   "thesis-kicker": "Tesi magistrale, 2026",
   "thesis-lead": "Dato un momento di un video in prima persona, quale oggetto userà la persona, che cosa ne farà e quando avverrà il contatto? Ho costruito una pipeline PyTorch in tre fasi che risponde a tutte e tre le domande e ho studiato quanto si possa ridurne il costo.",
   "pipe-a-h": "Trovare i candidati",
@@ -63,8 +78,7 @@ const it = {
   "sk2-t": "Statistica", "sk2": "Inferenza bayesiana, MCMC, regressione ordinale, calibrazione, incertezza bootstrap, confronto tra modelli",
   "sk3-t": "Programmazione e dati", "sk3": "Python, R, SQL, PostgreSQL, Git, Docker, pytest, Power BI, Excel, VBA",
   "sk4-t": "Lingue", "sk4": "Inglese (professionale), italiano (intermedio), polacco (elementare), persiano (madrelingua), olandese in corso di studio",
-  "contact-h": "Contatti",
-  "contact-open": "Sono disponibile per posizioni di PhD, EngD, ricerca e analisi applicata dei dati, in particolare nei Paesi Bassi e in Italia."
+  "contact-h": "Contatti"
 };
 
 const store = {
