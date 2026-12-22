@@ -1,0 +1,6 @@
+# GitHub Pages: keep working notes out of the published site.
+exclude:
+  - README.md
+  - assets/README.md
+  - sample.md
+  - TODO_PORTFOLIO_UPDATE.md
