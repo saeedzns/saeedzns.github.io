@@ -55,13 +55,6 @@ nav a:hover { color: var(--accent); }
 .btn.quiet { background: none; color: var(--text); border-color: var(--line); }
 .btn.quiet:hover { border-color: var(--accent); color: var(--accent); }
 
-.about { padding-bottom: clamp(3rem, 7vw, 5rem); }
-.about-in { display: grid; grid-template-columns: 3fr 2fr; gap: 2rem clamp(2rem, 6vw, 5rem); margin-top: 1.25rem; }
-.about-in p { color: var(--muted); max-width: 62ch; }
-.about-in p + p { margin-top: 1rem; }
-.about-in ul { padding-left: 1.2rem; margin-top: .75rem; color: var(--muted); }
-.about-in li + li { margin-top: .4rem; }
-
 .thesis { background: var(--tint); padding-block: clamp(3rem, 7vw, 5.5rem); }
 .kicker { color: var(--accent); font-weight: 700; margin-bottom: .4rem; }
 .pipe { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.75rem; margin-top: 2.5rem; }
@@ -102,7 +95,7 @@ footer { background: var(--tint); padding-block: clamp(3rem, 6vw, 4.5rem); }
   .bar-in { flex-wrap: wrap; padding-top: .6rem; }
   nav { order: 3; width: 100%; justify-content: space-between; gap: .5rem; }
   html { scroll-padding-top: 7.5rem; }
-  .about-in, .pipe, .theme, .items, .cols { grid-template-columns: 1fr; }
+  .pipe, .theme, .items, .cols { grid-template-columns: 1fr; }
   .pipe li + li::before { content: "↓"; left: 1.5rem; top: -1.7rem; }
   .theme { gap: 1.25rem; }
   .skills { grid-template-columns: 1fr; gap: .15rem; }
