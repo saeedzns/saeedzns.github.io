@@ -4,7 +4,7 @@ const it = {
   "nav-thesis": "Tesi", "nav-research": "Ricerca", "nav-background": "Profilo", "nav-contact": "Contatti",
   "theme": "Tema",
   "hero-title": "Visione artificiale, statistica e IA affidabile.",
-  "hero-lead": "Sono Saeed Zohoorian, data scientist a Roma, con una laurea magistrale in Data Science alla Sapienza e una triennale in Statistica. Mi occupo di machine learning per immagini e video, modelli bayesiani e simulazione per decisioni in condizioni di incertezza. Mi interessa capire quanto ci si possa fidare dei risultati, quindi riporto anche ciò che non ha funzionato. Porto inoltre un anno di esperienza con dati aziendali in Allianz Trade.",
+  "hero-lead": "Sono Saeed Zohoorian, vivo a Roma e ho una laurea magistrale in Data Science alla Sapienza e una triennale in Statistica. Mi occupo di machine learning per immagini e video, modelli bayesiani e simulazione per decisioni in condizioni di incertezza. Mi interessa capire quanto ci si possa fidare dei risultati, quindi riporto anche ciò che non ha funzionato. Porto inoltre un anno di esperienza con dati aziendali in Allianz Trade.",
   "cta-thesis": "Vedi i miei lavori",
   "thesis-kicker": "Tesi magistrale, 2026",
   "thesis-lead": "Dato un momento di un video in prima persona, quale oggetto userà la persona, che cosa ne farà e quando avverrà il contatto? Ho costruito una pipeline PyTorch in tre fasi che risponde a tutte e tre le domande e ho studiato quanto si possa ridurne il costo.",
