@@ -3,7 +3,7 @@ const it = {
   "skip": "Vai al contenuto",
   "nav-thesis": "Tesi", "nav-research": "Ricerca", "nav-background": "Profilo", "nav-contact": "Contatti",
   "theme": "Tema",
-  "hero-title": "Visione artificiale, statistica e IA affidabile.",
+  "hero-title": "Machine learning e statistica per problemi reali.",
   "hero-lead": "Sono Saeed Zohoorian, vivo a Roma e ho una laurea magistrale in Data Science alla Sapienza e una triennale in Statistica. Mi occupo di machine learning, modelli statistici e IA affidabile. Voglio capire quanto bene funziona un modello, perché, dove sbaglia e come può aiutare a decidere meglio in ambiti come sanità, ingegneria e finanza. Porto inoltre un anno di esperienza aziendale in Allianz Trade.",
   "cta-thesis": "Vedi i miei lavori",
   "thesis-kicker": "Tesi magistrale, 2026",
