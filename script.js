@@ -64,7 +64,7 @@ const it = {
   "sk3-t": "Programmazione e dati", "sk3": "Python, R, SQL, PostgreSQL, Git, Docker, pytest, Power BI, Excel, VBA",
   "sk4-t": "Lingue", "sk4": "Inglese (professionale), italiano (intermedio), polacco (elementare), persiano (madrelingua), olandese in corso di studio",
   "contact-h": "Contatti",
-  "contact-open": "Sono disponibile per posizioni di PhD, EngD, ricerca e analisi applicata dei dati, in particolare nei Paesi Bassi e in Italia."
+  "contact-open": "Sono disponibile per posizioni di PhD, EngD, ricerca e analisi applicata dei dati."
 };
 
 const store = {
