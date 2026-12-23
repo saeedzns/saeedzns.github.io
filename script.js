@@ -6,6 +6,7 @@ const it = {
   "hero-title": "Machine learning e statistica per problemi reali.",
   "hero-lead": "Sono Saeed Zohoorian, vivo a Roma e ho una laurea magistrale in Data Science alla Sapienza e una triennale in Statistica. Mi occupo di machine learning, modelli statistici e IA affidabile. Voglio capire quanto bene funziona un modello, perché, dove sbaglia e come può aiutare a decidere meglio in ambiti come sanità, ingegneria e finanza. Porto inoltre un anno di esperienza aziendale in Allianz Trade.",
   "cta-thesis": "Vedi i miei lavori",
+  "cta-cv": "Scarica il CV",
   "thesis-kicker": "Tesi magistrale, 2026",
   "thesis-lead": "Dato un momento di un video in prima persona, quale oggetto userà la persona, che cosa ne farà e quando avverrà il contatto? Ho costruito una pipeline PyTorch in tre fasi che risponde a tutte e tre le domande e ho studiato quanto si possa ridurne il costo.",
   "pipe-a-h": "Trovare i candidati",
